@@ -22,10 +22,15 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); echo "BT=$BT" >> $GITHUB_ENV
       - name: Decode, patch, rebuild
         run: |
-          java -jar apktool.jar d -f -o dec namaa-26.3.apk
-          python3 tools/apk/patch_apk.py dec brand/app-icons $VC $VN
-          java -jar apktool.jar b dec -o unsigned.apk
-          $BT/zipalign -f -p 4 unsigned.apk aligned.apk
+          set -o pipefail
+          ( java -jar apktool.jar d -f -o dec namaa-26.3.apk && python3 tools/apk/patch_apk.py dec brand/app-icons $VC $VN && java -jar apktool.jar b dec -o unsigned.apk && $BT/zipalign -f -p 4 unsigned.apk aligned.apk && ls -la aligned.apk ) 2>&1 | grep -v JAVA_TOOL | tee build.log
+      - name: Report status
+        if: always()
+        run: |
+          mkdir -p st; cp build.log st/ 2>/dev/null || echo "no log" > st/build.log
+          [ -f aligned.apk ] && echo "built OK" > st/status.txt || echo "build FAILED" > st/status.txt
+          [ -n "${{ secrets.NAMAA_KEYSTORE_B64 }}" ] && echo "keystore secret: set" >> st/status.txt || echo "keystore secret: missing" >> st/status.txt
+          cd st && git init -q && git checkout -q -b apk-status && git config user.name "mohamed-mosaad-bakr" && git config user.email "bakr4design@gmail.com" && git add . && git commit -q -m status && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk-status
       - name: Sign with the Namaa key
         env:
           KS_B64: ${{ secrets.NAMAA_KEYSTORE_B64 }}
