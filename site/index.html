@@ -10,7 +10,15 @@
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="نماء | من الدين للحرية المالية">
 <meta property="og:description" content="اعرف صافي ثروتك الحقيقي، نظّم ميزانيتك وديونك، وشوف دخلك السلبي بيكبر شهر ورا شهر. مجاني وبالعامية وبياناتك متشفّرة.">
-<meta property="og:url" content="https://namaa-app.net/">
+<meta property="og:url" content="https://nama-app-site.pages.dev/">
+<meta property="og:image" content="https://nama-app-site.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نماء: من أول جنيه دين لحد الحرية المالية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نماء | من الدين للحرية المالية">
+<meta name="twitter:image" content="https://nama-app-site.pages.dev/og.png">
+<link rel="canonical" href="https://nama-app-site.pages.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231E6B45%22/%3E%3Cg transform=%22translate%2871.7 79.7%29 scale%281.44%29%22%3E%3Cpath fill=%22%23F5EFE5%22 d=%22M24.39 108A104 104 0 1 0 231.61 108A19 19 0 0 0 193.61 108A66 66 0 1 1 62.39 108A19 19 0 0 0 24.39 108Z%22/%3E%3Cpath fill=%22%23A8D58A%22 d=%22M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'PingAR LT';src:url(fonts/pingar-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-800.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
@@ -269,7 +277,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .to-top svg{width:22px;height:22px}
 
 /* الظهور مع السكرول: العناصر ظاهرة طبيعي، والحركة بتشتغل بس لو الجافاسكربت اشتغل */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .js .reveal.in{opacity:1;transform:none}
 
 
@@ -390,9 +398,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .js .reveal{opacity:1;transform:none}
 }
 .logo-lock{height:30px;width:auto;display:block}.logo .lw,.logo .lb{fill:var(--green)}.logo .ls{fill:#2E9E52}:root[data-theme="dark"] .logo .lw,:root[data-theme="dark"] .logo .lb{fill:var(--ink)}:root[data-theme="dark"] .logo .ls{fill:var(--green)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo .lw,:root:not([data-theme="light"]) .logo .lb{fill:var(--ink)}:root:not([data-theme="light"]) .logo .ls{fill:var(--green)}}.foot .logo .lw,.foot .logo .lb{fill:currentColor}.foot .logo .ls{fill:#A8D58A}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- إضافات: CTA واحد، الخطوات، الجملة الكبيرة، الختام ---------- */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--green);color:var(--on-green);padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.alt-link{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.alt-link a{color:var(--green);font-weight:700}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(3,1fr);counter-reset:none}
+.how li{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+.how i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;background:var(--green);color:var(--on-green);font-style:normal;font-weight:800;font-size:18px;margin-bottom:16px}
+.how h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.how p{color:var(--ink-2)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.tagline{padding-block:96px}
+.tl{font-size:clamp(30px,5.4vw,48px);line-height:1.35;font-weight:800;max-width:680px;margin-inline:auto;text-align:center;text-wrap:balance}
+.tl .w{color:var(--ink);opacity:.28;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+.tl .w.on{opacity:1}
+.final{text-align:center}
+.final .lead{margin-inline:auto}
+.final .hero-ctas{justify-content:center}
+@media (prefers-reduced-motion: reduce){.tl .w{opacity:1}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">اتخطّى للمحتوى</a>
 
 <!-- ============ 1. شريط التنقل ============ -->
 <header class="nav" id="top">
@@ -400,9 +430,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <a class="logo" href="#hero" aria-label="نماء، الصفحة الرئيسية">
       <svg class="logo-lock" viewBox="0 -87.5 279.1 93.5" aria-hidden="true"><path class="lw" d="M27.5 -18.8C19.6 -18.8 15.8 -21.5 15.8 -24.0C15.8 -27.0 19.1 -30.1 25.1 -30.1C29.700000000000003 -30.1 33.5 -27.6 35.5 -25.700000000000003L41.6 -37.1C39.300000000000004 -41.400000000000006 33.4 -46.1 26.0 -46.1C13.8 -46.1 6.5 -36.800000000000004 6.5 -26.700000000000003C6.5 -23.6 7.1000000000000005 -21.0 8.200000000000001 -18.8H2.0V-2.0H43.300000000000004V-18.8ZM50.800000000000004 -20.200000000000003C50.800000000000004 -6.1000000000000005 59.0 0.0 72.9 0.0H73.5L75.2 -0.30000000000000004L75.9 -16.5L74.2 -16.8H73.60000000000001C67.9 -16.8 64.10000000000001 -18.3 64.10000000000001 -25.1V-72.4H50.800000000000004ZM138.10000000000002 -16.8C132.8 -16.8 130.7 -19.0 128.2 -26.400000000000002C124.10000000000001 -38.800000000000004 117.30000000000001 -45.2 106.7 -45.2C93.2 -45.2 83.60000000000001 -33.800000000000004 83.60000000000001 -20.0V-19.3C82.0 -17.5 78.7 -16.8 74.2 -16.8L72.5 -16.5L71.7 -0.30000000000000004L73.4 0.0C79.8 0.0 84.80000000000001 -2.3000000000000003 87.60000000000001 -6.6000000000000005C90.9 -2.2 96.4 0.4 104.0 0.4C114.0 0.4 119.9 -4.2 122.5 -9.3C124.9 -2.9000000000000004 130.3 0.0 137.3 0.0L139.0 -0.30000000000000004L139.8 -16.5ZM94.10000000000001 -21.0C94.10000000000001 -25.1 98.80000000000001 -28.5 105.0 -28.5C111.30000000000001 -28.5 115.4 -25.1 117.7 -19.8C115.4 -17.900000000000002 111.30000000000001 -16.3 104.60000000000001 -16.3C97.60000000000001 -16.3 94.10000000000001 -18.2 94.10000000000001 -21.0ZM151.29999999999998 -50.2C155.4 -50.2 158.2 -53.2 158.2 -57.0C158.2 -60.7 155.4 -63.800000000000004 151.29999999999998 -63.800000000000004C147.1 -63.800000000000004 144.4 -60.7 144.4 -57.0C144.4 -53.2 147.1 -50.2 151.29999999999998 -50.2ZM137.2 0.0C152.7 0.0 160.7 -9.600000000000001 160.7 -25.0C160.7 -31.900000000000002 159.1 -39.5 157.1 -45.6L145.0 -42.0C146.5 -35.800000000000004 148.1 -28.6 148.1 -24.200000000000003C148.1 -19.200000000000003 145.1 -16.8 138.0 -16.8L136.29999999999998 -16.0L135.5 -0.7000000000000001Z"/><g transform="translate(172.72 -106.10) scale(0.47)"><path class="lb" d="M34.09 104A98 98 0 1 0 221.91 104A13.09 13.09 0 0 0 195.73 104A68 68 0 1 1 60.27 104A13.09 13.09 0 0 0 34.09 104Z"/><path class="ls" d="M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z"/></g></svg><span class="sr">نماء</span></a>
     <ul class="links" id="menu">
-      <li><a href="#about">عن نماء</a></li>
-      <li><a href="#journey">رحلتك</a></li>
       <li><a href="#features">بيعمل إيه</a></li>
+      <li><a href="#how">إزاي بيشتغل</a></li>
+      <li><a href="#journey">رحلتك</a></li>
       <li><a href="#why">ليه نماء</a></li>
       <li><a href="#inside">جوه التطبيق</a></li>
       <li><a href="#faq">أسئلة</a></li>
@@ -421,7 +451,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ============ 2. الواجهة (Hero) ============ -->
 <section class="hero" id="hero" aria-labelledby="hero-t">
@@ -435,11 +465,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           افتح نماء دلوقتي
         </a>
-        <a class="btn btn-sec" href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-26.3.apk">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          نزّل تطبيق أندرويد
-        </a>
       </div>
+      <p class="alt-link">على أندرويد؟ <a href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-26.3.apk">نزّل التطبيق مباشرة</a></p>
       <p class="hero-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         بياناتك بتفضل على موبايلك، ولو فعّلت المزامنة بتتشفّر بباسوردك قبل ما تطلع منه.
@@ -478,65 +505,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<!-- ============ 2c. رحلتك: من أي مرحلة للحرية المالية (تفاعلي) ============ -->
-<section class="band alt" id="journey" aria-labelledby="jr-t">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center">
-      <span class="eyebrow">رحلتك</span>
-      <h2 class="h2" id="jr-t">إنت فين النهارده؟ اختار مرحلتك</h2>
-      <p class="lead" style="margin-inline:auto">من أي مكان تبدأ، نماء بيوريك الخطوة الجاية لحد ما توصل للحرية المالية. خلّص مهام مرحلتك وافتح اللي بعدها.</p>
-      <div class="jr-pick" role="group" aria-label="اختار المرحلة اللي إنت فيها" id="jr-pick"></div>
-    </div>
-    <div class="jr reveal">
-      <div class="jr-map">
-        <div class="jr-track" id="jr-track">
-          <svg class="jr-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="jr-segs"></g></svg>
-        </div>
-        <div class="jr-xp">
-          <div class="jr-xp-top"><span>قربك من الحرية المالية</span><b id="jr-pct">0%</b></div>
-          <div class="jr-bar" role="progressbar" aria-label="قربك من الحرية المالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="jr-bar"><i></i></div>
-        </div>
-      </div>
-      <div class="jr-card" id="jr-card" aria-live="polite">
-        <span class="jr-lvl" id="jr-lvl"></span>
-        <h3 id="jr-name"></h3>
-        <p class="jr-goal" id="jr-goal"></p>
-        <ul class="jr-q" id="jr-q"></ul>
-        <div class="jr-win" id="jr-win"></div>
-        <div class="jr-foot">
-          <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">ابدأ مهامك في نماء</a>
-          <button type="button" class="btn btn-sec" id="jr-next">المرحلة الجاية</button>
-        </div>
-      </div>
-    </div>
-    <p class="jr-note">المهام هنا بتتحفظ على جهازك إنت بس، علشان تكمل من مكانك لما ترجع.</p>
-  </div>
-</section>
-
-<!-- ============ 3. عن نماء ============ -->
-<section class="band alt" id="about" aria-labelledby="about-t">
-  <div class="wrap about">
-    <div class="reveal">
-      <span class="eyebrow">عن نماء</span>
-      <h2 class="h2" id="about-t">اتعمل لينا، بلغتنا وأرقامنا</h2>
-      <p class="lead">أغلب تطبيقات الفلوس معمولة لسوق تاني: بالدولار، ومن غير دهب، ومن غير جمعيات ولا أقساط شقة. نماء اتعمل للمصري اللي عنده شوية دهب، وشهادة في البنك، وحصة في عقار، وأسهم في البورصة، وعايز يعرف هو واقف فين.</p>
-      <p>بتكتب أصولك مرة واحدة، ونماء بيحدّث أسعار الدهب والدولار والأسهم، وبيفرّق بين الفلوس اللي في إيدك فعلًا والزيادة اللي لسه على الورق.</p>
-    </div>
-    <div class="stats reveal" aria-label="نماء بالأرقام">
-      <div class="stat"><b><span class="num"><span data-count="100">100</span>%</span></b><span>من بياناتك على موبايلك إنت</span></div>
-      <div class="stat"><b><span class="num" data-count="0">0</span> ج</b><span>تمن التطبيق</span></div>
-      <div class="stat"><b><span class="num" data-count="3">3</span></b><span>عيارات دهب بأسعار النهارده</span></div>
-      <div class="stat"><b><span class="num" data-count="10">10</span> سنين</b><span>أقصى مدة لتوقع ثروتك</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 4. الخدمات (بيعمل إيه) ============ -->
 <section class="band" id="features" aria-labelledby="feat-t">
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">بيعمل إيه</span>
-      <h2 class="h2" id="feat-t">كل فلوسك في مكان واحد</h2>
+      <h2 class="h2" id="feat-t">بيعمل إيه في فلوسك</h2>
       <p class="lead">من غير جداول ولا حسابات بإيدك. ضيف اللي عندك، ونماء يكمّل الباقي.</p>
     </div>
     <div class="cards">
@@ -574,31 +548,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<!-- ============ 5. ليه نماء ============ -->
-<section class="band alt" id="why" aria-labelledby="why-t">
+<!-- ============ 4b. إزاي بيشتغل ============ -->
+<section class="band alt" id="how" aria-labelledby="how-t">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">ليه نماء</span>
-      <h2 class="h2" id="why-t">فلوسك تخصّك إنت بس</h2>
+      <span class="eyebrow">إزاي بيشتغل</span>
+      <h2 class="h2" id="how-t">٣ خطوات وتعرف إنت واقف فين</h2>
     </div>
-    <div class="why">
-      <div class="why-item reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>متشفّر</h3>
-        <p>المزامنة بتتشفّر على موبايلك بباسوردك. محدش يقدر يقرا أرقامك، ولا إحنا.</p>
-      </div>
-      <div class="why-item reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>بالعامية</h3>
-        <p>من غير مصطلحات بنوك. كل رقم معاه شرح بسيط ومثال من الحياة.</p>
-      </div>
-      <div class="why-item reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 11h6"/></svg>ببلاش</h3>
-        <p>من غير اشتراك ولا كارت ولا إعلانات وسط أرقامك.</p>
-      </div>
-      <div class="why-item reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>بيتحدّث لوحده</h3>
-        <p>أسعار الدهب والدولار والأسهم بتتحدّث، والتطبيق نفسه بيتحدّث من غير ما تنزّل حاجة.</p>
-      </div>
-    </div>
+    <ol class="how">
+      <li class="reveal"><i aria-hidden="true">١</i><h3>ضيف اللي عندك</h3><p>اكتب أصولك وديونك مرة واحدة، أو استوردها من صورة أو ملف Excel.</p></li>
+      <li class="reveal"><i aria-hidden="true">٢</i><h3>نماء يحسب</h3><p>بيحدّث أسعار الدهب والدولار والأسهم، ويطلّعلك صافي ثروتك ودخلك السلبي.</p></li>
+      <li class="reveal"><i aria-hidden="true">٣</i><h3>خد الخطوة الجاية</h3><p>بيوريك مرحلتك والمهمة اللي بعدها، لحد ما توصل للحرية المالية.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 4c. الجملة الكبيرة ============ -->
+<section class="band tagline" aria-label="فكرة نماء">
+  <div class="wrap">
+    <p class="tl" id="tl">مش محتاج تبقى غني عشان تبدأ.<br>محتاج تعرف إنت واقف فين،<br>وتاخد الخطوة الجاية.</p>
   </div>
 </section>
 
@@ -647,31 +615,66 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<!-- ============ 7. مواقف بيحلّها نماء (أمثلة توضيحية) ============ -->
-<section class="band alt" id="stories" aria-labelledby="st-t">
+<!-- ============ 2c. رحلتك: من أي مرحلة للحرية المالية (تفاعلي) ============ -->
+<section class="band alt" id="journey" aria-labelledby="jr-t">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">رحلتك</span>
+      <h2 class="h2" id="jr-t">إنت فين النهارده؟ اختار مرحلتك</h2>
+      <p class="lead" style="margin-inline:auto">من أي مكان تبدأ، نماء بيوريك الخطوة الجاية لحد ما توصل للحرية المالية. خلّص مهام مرحلتك وافتح اللي بعدها.</p>
+      <div class="jr-pick" role="group" aria-label="اختار المرحلة اللي إنت فيها" id="jr-pick"></div>
+    </div>
+    <div class="jr reveal">
+      <div class="jr-map">
+        <div class="jr-track" id="jr-track">
+          <svg class="jr-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="jr-segs"></g></svg>
+        </div>
+        <div class="jr-xp">
+          <div class="jr-xp-top"><span>قربك من الحرية المالية</span><b id="jr-pct">0%</b></div>
+          <div class="jr-bar" role="progressbar" aria-label="قربك من الحرية المالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="jr-bar"><i></i></div>
+        </div>
+      </div>
+      <div class="jr-card" id="jr-card" aria-live="polite">
+        <span class="jr-lvl" id="jr-lvl"></span>
+        <h3 id="jr-name"></h3>
+        <p class="jr-goal" id="jr-goal"></p>
+        <ul class="jr-q" id="jr-q"></ul>
+        <div class="jr-win" id="jr-win"></div>
+        <div class="jr-foot">
+          <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">ابدأ مهامك في نماء</a>
+          <button type="button" class="btn btn-sec" id="jr-next">المرحلة الجاية</button>
+        </div>
+      </div>
+    </div>
+    <p class="jr-note">المهام هنا بتتحفظ على جهازك إنت بس، علشان تكمل من مكانك لما ترجع.</p>
+  </div>
+</section>
+
+<!-- ============ 5. ليه نماء ============ -->
+<section class="band alt" id="why" aria-labelledby="why-t">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">ناس زيك</span>
-      <h2 class="h2" id="st-t">في أي مرحلة إنت فيها</h2>
+      <span class="eyebrow">ليه نماء</span>
+      <h2 class="h2" id="why-t">فلوسك تخصّك إنت بس</h2>
     </div>
-    <div class="stories">
-      <figure class="story reveal">
-        <span class="tag">مرحلة: مديون</span>
-        <blockquote>«عندي قرض عربية وقسط موبايل وجمعية. كنت حاسس إني غرقان. لما شفتهم في مكان واحد عرفت أبدأ بأنهي واحد، وعرفت إمتى هخلص.»</blockquote>
-        <footer><i aria-hidden="true">١</i><span>مثال لموظف بيبدأ مع نماء</span></footer>
-      </figure>
-      <figure class="story reveal">
-        <span class="tag">مرحلة: بتحوّش</span>
-        <blockquote>«كنت فاكر إني ما بحوّشش خالص. الميزانية وريتني إن الأكل برّه بياخد ربع مرتبي. قللته، وبقيت بحط الفرق في شهادة.»</blockquote>
-        <footer><i aria-hidden="true">٢</i><span>مثال لحد بيحوّش أول مرة</span></footer>
-      </figure>
-      <figure class="story reveal">
-        <span class="tag">مرحلة: بتستثمر</span>
-        <blockquote>«عندي دهب وأسهم وحصة في Safe. نماء فرّقلي بين الفلوس اللي أقدر أبيع بيها النهارده والتقييم اللي لسه على الورق.»</blockquote>
-        <footer><i aria-hidden="true">٣</i><span>مثال لمستثمر عنده أصول مختلفة</span></footer>
-      </figure>
+    <div class="why">
+      <div class="why-item reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>متشفّر</h3>
+        <p>المزامنة بتتشفّر على موبايلك بباسوردك. محدش يقدر يقرا أرقامك، ولا إحنا.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>بالعامية</h3>
+        <p>من غير مصطلحات بنوك. كل رقم معاه شرح بسيط ومثال من الحياة.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 11h6"/></svg>ببلاش</h3>
+        <p>من غير اشتراك ولا كارت ولا إعلانات وسط أرقامك.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>بيتحدّث لوحده</h3>
+        <p>أسعار الدهب والدولار والأسهم بتتحدّث، والتطبيق نفسه بيتحدّث من غير ما تنزّل حاجة.</p>
+      </div>
     </div>
-    <p class="note">دي أمثلة توضيحية لمواقف بيساعد فيها نماء، مش آراء أشخاص حقيقيين.</p>
   </div>
 </section>
 
@@ -688,7 +691,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">محتاج أربط حسابي في البنك؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>لأ. إنت بتكتب أصولك بإيدك مرة واحدة، أو تستوردها من صورة أو ملف Excel. نماء بعدها بيحدّث أسعار الدهب والعملات والأسهم لوحده.</p></div></div></div>
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a4" id="q4">بيشتغل على آيفون؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>أيوه، من المتصفح. افتح نماء من Safari، ودوس مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وهيفتح زي أي تطبيق. على أندرويد تقدر كمان تنزّل التطبيق مباشرة.</p></div></div></div>
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a5" id="q5">إيه الفرق بين «فلوسك» و«على الورق»؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>«فلوسك» هي اللي تقدر تبيع بيها النهارده بسعر السوق، زي الكاش والدهب والأسهم. «على الورق» هي الزيادة في أصول قيمتها تقييم، زي العقارات وSafe وأمتار، ودي مش بتتقبض غير لما تبيع فعلًا.</p></div></div></div>
+          <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a6" id="q6">لو غيّرت موبايلي، بياناتي هتضيع؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>لأ، لو عملت حاجة من الاتنين: فعّل المزامنة بباسورد، أو من الإعدادات صدّر نسخة كاملة واستوردها على الموبايل الجديد.</p></div></div></div>
+      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a7" id="q7">لازم أعمل حساب؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a7" role="region" aria-labelledby="q7"><div><p>لأ. تقدر تستخدم نماء كله من غير حساب. الحساب محتاجه بس لو عايز تزامن بين أكتر من جهاز.</p></div></div></div>
+      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a8" id="q8">نماء بيقولي أشتري إيه؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a8" role="region" aria-labelledby="q8"><div><p>لأ. نماء أداة للمتابعة والتعلّم. التوصيات اللي فيه مبنية على أرقامك إنت، ومش نصيحة استثمارية.</p></div></div></div>
+      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a9" id="q9">أقدر أطلّع أرقامي برّه التطبيق؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a9" role="region" aria-labelledby="q9"><div><p>أيوه. من الإعدادات تطلّع تقرير Excel مفصّل فيه أصولك وميزانيتك وديونك وتوقعاتك.</p></div></div></div>
+      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a10" id="q10">بتعرفوا إيه عن استخدامي؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a10" role="region" aria-labelledby="q10"><div><p>بنقيس الاستخدام بشكل عام عشان نحسّن التطبيق. الأرقام بتظهر نجوم، والكلام اللي بتكتبه مش بيتسجّل. وتقدر تقفل تسجيل الجلسات من الإعدادات. التفاصيل في <a href="privacy.html">صفحة الخصوصية</a>.</p></div></div></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ 8b. ابدأ ============ -->
+<section class="band final" aria-labelledby="fin-t">
+  <div class="wrap reveal">
+    <h2 class="h2" id="fin-t">ابدأ من المرحلة اللي إنت فيها</h2>
+    <p class="lead">ببلاش، من غير حساب ولا كارت، وبياناتك بتفضل على موبايلك.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          افتح نماء دلوقتي
+        </a>
+    </div>
+    <p class="alt-link">على أندرويد؟ <a href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-26.3.apk">نزّل التطبيق مباشرة</a></p>
   </div>
 </section>
 
@@ -740,6 +763,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 </main>
 
+</main>
+
 <!-- ============ 10. التذييل ============ -->
 <footer class="foot">
   <div class="wrap">
@@ -760,6 +785,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <li><a href="#inside">جوه التطبيق</a></li>
           <li><a href="#faq">أسئلة</a></li>
           <li><a href="#contact">كلّمنا</a></li>
+          <li><a href="privacy.html">الخصوصية وشروط الاستخدام</a></li>
         </ul>
       </div>
       <div>
@@ -1007,6 +1033,22 @@ var CONTACT = {
       card.appendChild(e);setTimeout(function(x){return function(){x.remove();};}(e),1200);}
   }
   render();
+})();
+</script>
+<script>
+/* الجملة الكبيرة: كل كلمة بتنوّر لما تعدّي خط في نص الشاشة */
+(function(){
+  var p=document.getElementById('tl'); if(!p) return;
+  p.innerHTML=p.innerHTML.split('<br>').map(function(l){return l.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');}).join('<br>');
+  var ws=[].slice.call(p.querySelectorAll('.w'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ ws.forEach(function(w){w.classList.add('on');}); return; }
+  var busy=false;
+  function upd(){ busy=false; var line=innerHeight*0.62;
+    var r=p.getBoundingClientRect(); if (r.top>innerHeight) return;
+    var prog=(line-r.top)/(r.height||1); var n=Math.round(prog*ws.length);
+    ws.forEach(function(w,i){ if(i<n) w.classList.add('on'); }); }
+  addEventListener('scroll',function(){ if(!busy){busy=true;requestAnimationFrame(upd);} },{passive:true});
+  addEventListener('resize',upd); upd();
 })();
 </script>
 </body>

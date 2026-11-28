@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصفحة دي مش موجودة | نماء</title>
+<meta name="description" content="الصفحة اللي بتدور عليها مش موجودة.">
+<meta name="theme-color" content="#1E6B45">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231E6B45%22/%3E%3Cg transform=%22translate%2871.7 79.7%29 scale%281.44%29%22%3E%3Cpath fill=%22%23F5EFE5%22 d=%22M24.39 108A104 104 0 1 0 231.61 108A19 19 0 0 0 193.61 108A66 66 0 1 1 62.39 108A19 19 0 0 0 24.39 108Z%22/%3E%3Cpath fill=%22%23A8D58A%22 d=%22M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+
+@font-face{font-family:'PingAR LT';src:url(fonts/pingar-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-800.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+/* ============================================================
+   الألوان والخطوط: غيّر القيم هنا بس، والموقع كله هيتغير معاها
+   الفكرة: سلّم بيطلع (من الدين للحرية)، أخضر نماء + دهبي المدخرات
+   ============================================================ */
+:root{
+  --green:#1E6B45;          /* اللون الأساسي (لون نماء) */
+  --green-deep:#134A30;     /* أغمق للعناوين والخلفيات */
+  --gold:#B8862B;           /* اللون الثانوي (لون المدخرات والدهب) */
+  --gold-soft:#F4E7C8;
+  --bg:#F5F8F6;             /* خلفية الصفحة */
+  --surface:#FFFFFF;        /* الكروت */
+  --surface-2:#EAF1EC;      /* خلفيات خفيفة */
+  --ink:#16201A;            /* النص الأساسي */
+  --ink-2:#4A5A50;          /* النص الثانوي */
+  --line:#D9E3DC;           /* الخطوط والحدود */
+  --danger:#B42318;
+  --on-green:#FFFFFF;
+  --shadow:0 1px 2px rgba(19,74,48,.06),0 8px 24px rgba(19,74,48,.08);
+  --f-display:"PingAR LT",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --f-body:"PingAR LT",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --r-sm:10px;--r-md:16px;--r-lg:24px;
+  --max:1160px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --green:#3FA673;--green-deep:#8FD3AE;--gold:#E0B35A;--gold-soft:#3A3020;
+    --bg:#0E1512;--surface:#16201B;--surface-2:#1C2A23;--ink:#E8EFEA;--ink-2:#A9B8AE;--line:#2A3A31;
+    --danger:#F97066;--on-green:#08130D;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --green:#3FA673;--green-deep:#8FD3AE;--gold:#E0B35A;--gold-soft:#3A3020;
+  --bg:#0E1512;--surface:#16201B;--surface-2:#1C2A23;--ink:#E8EFEA;--ink-2:#A9B8AE;--line:#2A3A31;
+  --danger:#F97066;--on-green:#08130D;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-left,0px)) 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:48px}
+.logo-lock{height:34px;width:auto;display:block}
+.logo .lw,.logo .lb{fill:var(--green)}.logo .ls{fill:#2E9E52}
+.back{font-size:14px;font-weight:700;text-decoration:none}
+h1{font-size:clamp(30px,6vw,40px);line-height:1.25;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;font-weight:700;margin:40px 0 8px}
+p,li{color:var(--ink-2);font-size:16px;text-wrap:pretty}
+ul{padding-inline-start:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--green);color:var(--on-green);font-weight:700;text-decoration:none;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
+.btn:hover{background:var(--green-deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.small{font-size:14px;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/" aria-label="نماء، الصفحة الرئيسية"><svg class="logo-lock" viewBox="0 -87.5 279.1 93.5" aria-hidden="true"><path class="lw" d="M27.5 -18.8C19.6 -18.8 15.8 -21.5 15.8 -24.0C15.8 -27.0 19.1 -30.1 25.1 -30.1C29.700000000000003 -30.1 33.5 -27.6 35.5 -25.700000000000003L41.6 -37.1C39.300000000000004 -41.400000000000006 33.4 -46.1 26.0 -46.1C13.8 -46.1 6.5 -36.800000000000004 6.5 -26.700000000000003C6.5 -23.6 7.1000000000000005 -21.0 8.200000000000001 -18.8H2.0V-2.0H43.300000000000004V-18.8ZM50.800000000000004 -20.200000000000003C50.800000000000004 -6.1000000000000005 59.0 0.0 72.9 0.0H73.5L75.2 -0.30000000000000004L75.9 -16.5L74.2 -16.8H73.60000000000001C67.9 -16.8 64.10000000000001 -18.3 64.10000000000001 -25.1V-72.4H50.800000000000004ZM138.10000000000002 -16.8C132.8 -16.8 130.7 -19.0 128.2 -26.400000000000002C124.10000000000001 -38.800000000000004 117.30000000000001 -45.2 106.7 -45.2C93.2 -45.2 83.60000000000001 -33.800000000000004 83.60000000000001 -20.0V-19.3C82.0 -17.5 78.7 -16.8 74.2 -16.8L72.5 -16.5L71.7 -0.30000000000000004L73.4 0.0C79.8 0.0 84.80000000000001 -2.3000000000000003 87.60000000000001 -6.6000000000000005C90.9 -2.2 96.4 0.4 104.0 0.4C114.0 0.4 119.9 -4.2 122.5 -9.3C124.9 -2.9000000000000004 130.3 0.0 137.3 0.0L139.0 -0.30000000000000004L139.8 -16.5ZM94.10000000000001 -21.0C94.10000000000001 -25.1 98.80000000000001 -28.5 105.0 -28.5C111.30000000000001 -28.5 115.4 -25.1 117.7 -19.8C115.4 -17.900000000000002 111.30000000000001 -16.3 104.60000000000001 -16.3C97.60000000000001 -16.3 94.10000000000001 -18.2 94.10000000000001 -21.0ZM151.29999999999998 -50.2C155.4 -50.2 158.2 -53.2 158.2 -57.0C158.2 -60.7 155.4 -63.800000000000004 151.29999999999998 -63.800000000000004C147.1 -63.800000000000004 144.4 -60.7 144.4 -57.0C144.4 -53.2 147.1 -50.2 151.29999999999998 -50.2ZM137.2 0.0C152.7 0.0 160.7 -9.600000000000001 160.7 -25.0C160.7 -31.900000000000002 159.1 -39.5 157.1 -45.6L145.0 -42.0C146.5 -35.800000000000004 148.1 -28.6 148.1 -24.200000000000003C148.1 -19.200000000000003 145.1 -16.8 138.0 -16.8L136.29999999999998 -16.0L135.5 -0.7000000000000001Z"/><g transform="translate(172.72 -106.10) scale(0.47)"><path class="lb" d="M34.09 104A98 98 0 1 0 221.91 104A13.09 13.09 0 0 0 195.73 104A68 68 0 1 1 60.27 104A13.09 13.09 0 0 0 34.09 104Z"/><path class="ls" d="M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z"/></g></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">نماء</span></a><a class="back" href="/">الرجوع للرئيسية</a></header>
+<main>
+<h1>الصفحة دي مش موجودة</h1>
+<p>يمكن اللينك اتغيّر أو فيه حرف ناقص. ارجع للرئيسية وكمّل من هناك.</p>
+<p style="margin-top:28px"><a class="btn" href="/">ارجع للرئيسية</a></p>
+</main>
+</div>
+</body>
+</html>
