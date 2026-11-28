@@ -1,0 +1,8 @@
+dec/res/drawable/ic_notif.png
+dec/res/mipmap/ic_launcher.png
+dec/res/mipmap/ic_launcher_amber.png
+dec/res/mipmap/ic_launcher_namaa.png
+dec/res/mipmap/ic_launcher_navy.png
+dec/res/mipmap/ic_launcher_plum.png
+dec/res/mipmap/ic_launcher_rausch.png
+dec/res/mipmap/ic_launcher_teal.png
