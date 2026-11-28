@@ -67,7 +67,14 @@
 - الطريقة: فك آخر APK بـ `apktool d`، وعدّل smali/manifest، وابنيه بـ `apktool b`، واعمله zipalign، ووقّعه بـ `apksigner` (alias `namaa`).
 - `versionCode` = رقم الـ build، و`versionName` = رقم الإصدار، واسم الملف `namaa-<version>.apk`.
 - **مفتاح التوقيع `namaa.keystore` مش في الريبو ولازم يفضل برا.** من غيره أي APK جديد مش هيتنزّل كتحديث فوق القديم. احفظه هو وكلمة سره في مكان آمن.
-- الـ Bridge فيه `NamaaAndroid.setBg(color)` و`setIcon(theme)` (أيقونات: namaa, rausch, navy, teal, plum, amber) و`openUrl`, و`share`، وغيرهم.
+- الـ Bridge فيه `NamaaAndroid.setBg(color)` و`setIcon(theme)` و`openUrl` و`share` وغيرهم.
+  - **من APK 33.9:** فيه أيقونة لكل ثيم من الـ 19 (`Icon_<key>`).
+  - **الويب:** بيبعت `setIcon(ic)` الأول عشان الـ APK القديم (26.3)، وبعده `setIcon(key)`. الـ APK القديم بيتجاهل المفاتيح اللي مايعرفهاش.
+- **بناء الـ APK على GitHub Actions** (`.github/workflows/apk-build.yml`):
+  - **التشغيل:** أي تعديل في `tools/apk/build.txt` على main.
+  - **الخطوات:** بيفك `namaa-26.3.apk`، وبيشغّل `tools/apk/patch_apk.py` (أيقونات من `brand/app-icons/`، وaliases، وقايمة المفاتيح في `Bridge.setIcon`، والإصدار)، وبعدين zipalign، وبعدين apksigner (alias `namaa`).
+  - **الأسرار المطلوبة:** `NAMAA_KEYSTORE_B64` (الـ keystore بـ base64)، و`NAMAA_KEYSTORE_PASS`، و`NAMAA_KEY_PASS` (اختياري).
+  - **النتيجة:** بيرفع `namaa-<VN>.apk` على main، والحالة بتتكتب في فرع `apk-status`.
 
 
 ## الثيمات (31.3–31.4)
