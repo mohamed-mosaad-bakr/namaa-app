@@ -419,6 +419,27 @@ main:focus{outline:none}
 .final .lead{margin-inline:auto}
 .final .hero-ctas{justify-content:center}
 @media (prefers-reduced-motion: reduce){.tl .w{opacity:1}}
+
+/* جوه التطبيق: كروت بتكلّمك */
+.talk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tk{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4/5.4;padding:24px 24px 0;display:flex;flex-direction:column;isolation:isolate}
+.tk h3{color:inherit;font-size:30px;line-height:1.2;font-weight:800;margin:0;text-wrap:balance}
+.tk h3 em{font-style:normal}
+.tk-ph{margin:20px auto 0;width:72%;flex:1;position:relative;border-radius:28px 28px 0 0;overflow:hidden;border:6px solid rgba(0,0,0,.85);border-bottom:0;background:#000;transform:rotate(-4deg) translateY(12px);transform-origin:bottom center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.tk-ph img{display:block;width:100%;height:auto}
+.tk-chip{position:absolute;inset-inline-start:16px;bottom:22%;background:#fff;color:#16201A;border-radius:16px;padding:12px 16px;box-shadow:0 12px 28px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:2px;transform:rotate(3deg);z-index:2;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tk-chip small{font-size:12px;color:#4A5A50}
+.tk-chip b{font-size:20px;font-weight:800;direction:rtl}
+.tk-chip i{position:absolute;top:-10px;inset-inline-end:-10px;font-style:normal;font-size:12px;font-weight:800;background:#2E9E52;color:#fff;border-radius:999px;padding:4px 8px}
+.tk:hover .tk-chip{transform:rotate(0) translateY(-4px)}
+.c1{background:#134A30;color:#F5EFE5}.c1 em{color:#A8D58A}
+.c2{background:#F4E7C8;color:#2B2110}.c2 em{color:#9A6B12}
+.c3{background:#1E6B45;color:#F5EFE5}.c3 em{color:#FFD66B}
+.c4{background:#16201A;color:#F5EFE5}.c4 em{color:#A8D58A}
+.c2 .tk-chip{inset-inline-start:auto;inset-inline-end:16px;transform:rotate(-3deg)}
+.c4 .tk-chip{inset-inline-start:auto;inset-inline-end:16px;transform:rotate(-3deg)}
+@media (max-width:1000px){.talk{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.talk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding-inline:20px;padding-bottom:8px;scrollbar-width:none}.talk::-webkit-scrollbar{display:none}.tk{flex:0 0 82%;scroll-snap-align:center}.tk h3{font-size:28px}}
 </style>
 </head>
 <body>
@@ -578,38 +599,26 @@ main:focus{outline:none}
       <h2 class="h2" id="in-t">شوف قبل ما تبدأ</h2>
       <p class="lead">صور حقيقية من نماء، والأرقام فيها أمثلة.</p>
     </div>
-    <div class="rows">
-      <article class="row reveal">
-        <div class="row-tx">
-          <span class="eyebrow">أصولك كلها</span>
-          <h3>كل أصل بربحه من يوم ما اشتريته</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>عقار وأسهم ودهب وشهادات وعملات في مكان واحد</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>مجموعات وأصول فرعية، زي وحدات Safe أو أسهم ثاندر</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>أسعار الدهب والدولار والأسهم بتتحدّث لوحدها</span></li></ul>
-        </div>
-        <figure class="device sm"><img src="shots/assets.webp" width="600" height="1298" loading="lazy" alt="شاشة الأصول: Safe بـ ٥٠٠,٠٠٠ ج.م، وأمتار وفريدة وثاندر (بيانات مثال)"></figure>
+    <div class="talk" role="list">
+      <article class="tk c1 reveal" role="listitem">
+        <h3>كل أصل<br><em>بربحه</em></h3>
+        <figure class="tk-ph"><img src="shots/assets.webp" width="600" height="1298" loading="lazy" alt="أصول: Safe وأمتار وفريدة وثاندر بربح كل واحد (بيانات مثال)"></figure>
+        <div class="tk-chip" aria-hidden="true"><small>Safe</small><b>500,000 ج.م</b></div>
       </article>
-      <article class="row reveal flip">
-        <div class="row-tx">
-          <span class="eyebrow">ميزانيتي</span>
-          <h3>اعرف فاضلّك كام لآخر الشهر</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>دخلك والتزاماتك الثابتة وأقساط ديونك في شاشة واحدة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>تسجّل المصروف في ثانيتين بفئة جاهزة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>المصاريف المتكررة بتتسجّل لوحدها كل شهر</span></li></ul>
-        </div>
-        <figure class="device sm"><img src="shots/budget.webp" width="600" height="1298" loading="lazy" alt="شاشة ميزانيتي: فاضل معاك ١٧,٦٠٠ ج.م الشهر ده (بيانات مثال)"></figure>
+      <article class="tk c2 reveal" role="listitem">
+        <h3>فاضلّك كام<br><em>لآخر الشهر؟</em></h3>
+        <figure class="tk-ph"><img src="shots/budget.webp" width="600" height="1298" loading="lazy" alt="ميزانيتي: فاضل معاك ١٧,٦٠٠ ج.م الشهر ده (بيانات مثال)"></figure>
+        <div class="tk-chip" aria-hidden="true"><small>فاضل معاك</small><b>17,600 ج.م</b></div>
       </article>
-      <article class="row reveal">
-        <div class="row-tx">
-          <span class="eyebrow">دخلك بالشهر</span>
-          <h3>شوف دخلك السلبي بيكبر سنة ورا سنة</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>خريطة بالشهور لكل إيجار وتوزيعات وأرباح بنك</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>تعرف أعلى شهر وإجمالي الفترة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>تحط هدف للدخل السلبي وتتابعه</span></li></ul>
-        </div>
-        <figure class="device sm"><img src="shots/income2.webp" width="600" height="1298" loading="lazy" alt="خريطة الدخل بالشهر من ٢٠٢٦ لـ ٢٠٣٠"></figure>
+      <article class="tk c3 reveal" role="listitem">
+        <h3>دخلك السلبي<br><em>بيكبر قدامك</em></h3>
+        <figure class="tk-ph"><img src="shots/income2.webp" width="600" height="1298" loading="lazy" alt="خريطة الدخل بالشهر من ٢٠٢٦ لـ ٢٠٣٠ (بيانات مثال)"></figure>
+        <div class="tk-chip" aria-hidden="true"><small>دخل سلبي كل شهر</small><b>9,038 ج.م</b></div>
       </article>
-      <article class="row reveal flip">
-        <div class="row-tx">
-          <span class="eyebrow">التحليل والتوقعات</span>
-          <h3>هتبقى فين بعد ٥ سنين؟</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>توقع لثروتك على حسب نمو كل أصل وعوائده</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>تختار الفترة بدوسة: سنة أو ٣ أو ٥ أو ١٠ سنين</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>توصيات على حسب وضعك إنت</span></li></ul>
-        </div>
-        <figure class="device sm"><img src="shots/analysis.webp" width="600" height="1298" loading="lazy" alt="شاشة التحليل: ثروتك المتوقعة في أكتوبر ٢٠٣١ هي ٢,٠٨١,١٥١ ج.م (بيانات مثال)"></figure>
+      <article class="tk c4 reveal" role="listitem">
+        <h3>هتبقى فين<br><em>بعد ٥ سنين؟</em></h3>
+        <figure class="tk-ph"><img src="shots/analysis.webp" width="600" height="1298" loading="lazy" alt="التحليل: ثروتك المتوقعة في ٢٠٣١ هي ٢,٠٨١,١٥١ ج.م (بيانات مثال)"></figure>
+        <div class="tk-chip" aria-hidden="true"><small>ثروتك في 2031</small><b>2,081,151 ج.م</b></div>
       </article>
     </div>
   </div>
