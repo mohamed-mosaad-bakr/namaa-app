@@ -114,4 +114,10 @@
 - **الإعدادات:** قسم `#nm-lock-set` بيتحط جوه `.nm-settings` بـ MutationObserver (order:5). فيه سويتش، و«غيّر الرمز» (بيتأكد من الرمز الحالي الأول).
 - **أحداث GA4:** `lock_set{method}` `lock_unlock{method}` `lock_fail{mode}` `lock_off` `lock_reset`.
 - **`window.NamaaLock`:** `on()` و`lock()`.
-- **المرحلة 2 (لسه):** البصمة محتاجة `Bridge.biometric()` في APK جديد (BiometricPrompt)، والـ PIN يفضل البديل.
+- **البصمة (37.0، APK 37.0):** `tools/apk/patch_apk.py` بيضيف `Bio.smali` (بيورث `BiometricPrompt$AuthenticationCallback` ومعاه `Runnable` و`DialogInterface$OnClickListener`)، و`Bridge.bio(title)` و`Bridge.bioAvail()` (1 لو فيه بصمة متسجلة، API 28+)، وصلاحيتين `USE_BIOMETRIC` و`USE_FINGERPRINT`.
+  - النتيجة بترجع لـ `window.__nmBio(ok,code)`. code: 0 نجح، -1 «استخدم الرمز»، -2 خطأ في الفتح، غير كده كود الخطأ بتاع أندرويد.
+  - في `nm-lock` الحقل `b:1` = البصمة شغالة. شاشة القفل بتفتح البصمة لوحدها، والزرار الفاضي تحت على الشمال بيبقى زرار البصمة.
+  - «نسيت الرمز؟» لو البصمة شغالة = تأكد بالبصمة وبعدين اعمل رمز جديد.
+  - الـ APK القديم مفيهوش `bioAvail`، فالبصمة مش بتظهر خالص والـ PIN شغال عادي.
+  - حدث GA4 زيادة: `lock_bio_set{on}`، و`lock_unlock{method:'bio'}`، و`lock_reset{method:'bio'}`.
+  - **اتجرب في المتصفح ببريدج وهمي بس.** لازم يتجرب على موبايل حقيقي.

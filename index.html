@@ -397,7 +397,12 @@ function sha(m){function r(n,x){return(x>>>n)|(x<<(32-n));}var H=[1779033703,314
 function get(){try{var c=JSON.parse(localStorage.getItem(K)||'null');return c&&c.h&&c.s?c:null;}catch(e){return null;}}
 function tr(e,p){try{window.NamaaTrack&&NamaaTrack(e,p||{});}catch(x){}}
 function ok(pin){var c=get();return !!c&&sha(c.s+':'+pin)===c.h;}
-function save(pin){var s='';for(var i=0;i<16;i++)s+=Math.floor(Math.random()*16).toString(16);try{if(window.crypto&&crypto.getRandomValues){var a=new Uint8Array(8);crypto.getRandomValues(a);s=[].map.call(a,function(x){return('0'+x.toString(16)).slice(-2);}).join('');}}catch(e){}localStorage.setItem(K,JSON.stringify({v:1,s:s,h:sha(s+':'+pin),n:pin.length}));}
+function bioOK(){try{return !!(window.NamaaAndroid&&NamaaAndroid.bioAvail&&NamaaAndroid.bioAvail()===1);}catch(e){return false;}}
+function bioOn(){var c=get();return !!(c&&c.b&&bioOK());}
+var bioCb=null;window.__nmBio=function(ok,code){var f=bioCb;bioCb=null;if(f)f(!!ok,code);};
+function askBio(t,cb){if(!bioOK()){cb(false,-3);return;}bioCb=cb;try{NamaaAndroid.bio(t);}catch(e){bioCb=null;cb(false,-2);}}
+function setBio(on){var c=get();if(!c)return;c.b=on?1:0;try{localStorage.setItem(K,JSON.stringify(c));}catch(e){}}
+function save(pin){var o=get(),s='';for(var i=0;i<16;i++)s+=Math.floor(Math.random()*16).toString(16);try{if(window.crypto&&crypto.getRandomValues){var a=new Uint8Array(8);crypto.getRandomValues(a);s=[].map.call(a,function(x){return('0'+x.toString(16)).slice(-2);}).join('');}}catch(e){}localStorage.setItem(K,JSON.stringify({v:1,s:s,h:sha(s+':'+pin),n:pin.length,b:o&&o.b?1:0}));}
 var css=document.createElement('style');css.textContent=
 '#nm-lock{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 24px calc(24px + env(safe-area-inset-bottom));background:var(--nm-bg,#F5F4F2);color:#222;font-family:"PingAR LT",-apple-system,sans-serif;direction:rtl;-webkit-user-select:none;user-select:none;animation:nmlk-in .2s ease-out}'+
 'html.nm-dark #nm-lock{background:var(--nm-bg,#0E1320);color:rgb(var(--dka,230,233,240))}'+
@@ -409,8 +414,9 @@ var css=document.createElement('style');css.textContent=
 'html.nmlk-open .nmd-scrim{z-index:2147483601!important}#nm-lock .f{border:none;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;opacity:.8;cursor:pointer;padding:8px;min-height:44px}'+
 '#nm-lock .ic{width:56px;height:56px;border-radius:16px;background:var(--nm-accent,#1E6B45);color:#fff;display:flex;align-items:center;justify-content:center}'+
 '@media (prefers-reduced-motion:reduce){#nm-lock,#nm-lock .d.bad{animation:none}}'+
-'.nm-settings>#nm-lock-set{order:5}#nm-lock-set .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}#nm-lock-set .ln b{font-size:15px;font-weight:600}#nm-lock-set .ln small{display:block;font-size:13px;opacity:.7;font-weight:400;margin-top:2px}';
+'.nm-settings>#nm-lock-set{order:5}#nm-lock-set .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}#nm-lock-set .ln+.ln{margin-top:8px}#nm-lock-set .ln b{font-size:15px;font-weight:600}#nm-lock-set .ln small{display:block;font-size:13px;opacity:.7;font-weight:400;margin-top:2px}';
 (document.head||document.documentElement).appendChild(css);
+var FP='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>';
 var BS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="m18 9-6 6"/><path d="m12 9 6 6"/></svg>';
 var LK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 var el=null,onDone=null;
@@ -420,7 +426,9 @@ function pad(o){close();onDone=o.done||null;var mode=o.mode,cur='',first=null,fa
  el.innerHTML='<div class="ic">'+LK+'</div><h2 class="t"></h2><p class="s" aria-live="polite"></p><div class="d" aria-hidden="true">'+new Array(N+1).join('<i></i>')+'</div><div class="k">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join('')+'<button type="button" class="g" data-x="c">'+(mode==='unlock'?'':'إلغاء')+'</button><button type="button" data-n="0">0</button><button type="button" class="g" data-x="b" aria-label="امسح رقم">'+BS+'</button></div>'+(mode!=='set'?'<button type="button" class="f">نسيت الرمز؟</button>':'');
  (document.body||document.documentElement).appendChild(el);document.documentElement.classList.add('nmlk-open');
  var T=el.querySelector('.t'),S=el.querySelector('.s'),D=el.querySelector('.d'),dots=D.children,keys=el.querySelectorAll('.k button');
- if(mode==='unlock')el.querySelector('[data-x="c"]').style.visibility='hidden';
+ var useBio=mode==='unlock'&&bioOn(),cb=el.querySelector('[data-x="c"]');if(useBio){cb.innerHTML=FP;cb.setAttribute('aria-label','افتح بالبصمة');cb.dataset.x='f';}else if(mode==='unlock')cb.style.visibility='hidden';
+ function goBio(){askBio('افتح نماء',function(r){if(!el)return;if(r){try{localStorage.removeItem(KW);}catch(e){}tr('lock_unlock',{method:'bio'});finish(true);}});}
+ if(useBio)setTimeout(goBio,350);
  T.textContent=o.title||(mode==='set'?'اختار رمز من 4 أرقام':'اكتب رمز نماء');S.textContent=o.sub||'';T.id='nmlk-t';el.setAttribute('aria-labelledby','nmlk-t');
  function paint(){for(var i=0;i<N;i++)dots[i].className=i<cur.length?'on':'';}
  function wait(){var w=0;try{w=+localStorage.getItem(KW)||0;}catch(e){}var left=Math.ceil((w-Date.now())/1000);if(left>0){[].forEach.call(keys,function(b){if(b.dataset.n!=null)b.disabled=true;});S.textContent='حاولت كتير. استنى '+left+' ثانية وجرّب تاني.';setTimeout(wait,1000);return true;}[].forEach.call(keys,function(b){b.disabled=false;});if(/استنى/.test(S.textContent))S.textContent='';return false;}
@@ -435,13 +443,14 @@ function pad(o){close();onDone=o.done||null;var mode=o.mode,cur='',first=null,fa
   bad('الرمز غلط. فاضل '+(5-fails)+' محاولات.');}
  function key(n){if(cur.length>=N)return;cur+=n;paint();if(cur.length===N)setTimeout(full,120);}
  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.n!=null)key(b.dataset.n);else if(b.dataset.x==='b'){cur=cur.slice(0,-1);paint();}else if(b.dataset.x==='c'){finish(false);}else if(b.classList.contains('f'))forgot();});
+  if(b.dataset.n!=null)key(b.dataset.n);else if(b.dataset.x==='b'){cur=cur.slice(0,-1);paint();}else if(b.dataset.x==='c'){finish(false);}else if(b.dataset.x==='f'){goBio();}else if(b.classList.contains('f'))forgot();});
  el.addEventListener('keydown',function(e){if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace'){cur=cur.slice(0,-1);paint();}else if(e.key==='Escape'&&mode!=='unlock')finish(false);});
  el.tabIndex=-1;setTimeout(function(){try{el.focus();}catch(e){}},50);
  wait();}
 function finish(r){var d=onDone;close();if(d)d(r);}
 function close(){document.documentElement.classList.remove('nmlk-open');if(el&&el.parentNode)el.parentNode.removeChild(el);el=null;onDone=null;}
 function forgot(){
+ if(bioOn()){askBio('أكد إنه إنت عشان تعمل رمز جديد',function(r){if(!r)return;tr('lock_reset',{method:'bio'});pad({mode:'set',title:'اختار رمز جديد',done:function(r2){if(!r2)lockNow();paintSet();}});});return;}
  var msg='لو نسيت الرمز تقدر تشيل القفل، وبياناتك هتفضل زي ما هي. اكتب «امسح القفل» عشان تأكد.';
  var go=function(v){if(String(v||'').trim()!=='امسح القفل')return false;try{localStorage.removeItem(K);localStorage.removeItem(KW);}catch(e){}tr('lock_reset',{});finish(true);try{window.NamaaSnack&&NamaaSnack('اتشال القفل. تقدر تعمل رمز جديد من الإعدادات.',{kind:'ok'});}catch(e){}paintSet();return true;};
  var no=function(){try{window.NamaaSnack?NamaaSnack('الكلمة مش مطابقة، فالقفل لسه شغال.',{kind:'err'}):window.alert('الكلمة مش مطابقة، فالقفل لسه شغال.');}catch(e){}};
@@ -454,7 +463,8 @@ lockNow();
 document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>AWAY)lockNow();});
 /* الإعدادات */
 function paintSet(){var h=document.getElementById('nm-lock-set');if(!h)return;var on=!!get();
- h.innerHTML='<h3 id="nmlk-h">قفل التطبيق</h3><p>نماء يطلب رمز لما تفتحه، أو لما ترجعله بعد دقيقة. ده قفل للخصوصية، وبياناتك نفسها مش متشفّرة.</p><div class="ln"><span><b>القفل برمز</b><small>'+(on?'شغال':'مقفول')+'</small></span><button type="button" class="toggle'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="القفل برمز"><div class="toggle-dot"></div></button></div>'+(on?'<button type="button" class="nm-set-link" data-c="1">غيّر الرمز</button>':'');
+ h.innerHTML='<h3 id="nmlk-h">قفل التطبيق</h3><p>نماء يطلب رمز لما تفتحه، أو لما ترجعله بعد دقيقة. ده قفل للخصوصية، وبياناتك نفسها مش متشفّرة.</p><div class="ln"><span><b>القفل برمز</b><small>'+(on?'شغال':'مقفول')+'</small></span><button type="button" class="toggle'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="القفل برمز"><div class="toggle-dot"></div></button></div>'+(on&&bioOK()?'<div class="ln"><span><b>الفتح بالبصمة</b><small>'+(bioOn()?'شغال':'مقفول')+'</small></span><button type="button" class="toggle'+(bioOn()?' on':'')+'" role="switch" aria-checked="'+bioOn()+'" aria-label="الفتح بالبصمة" data-b="1"><div class="toggle-dot"></div></button></div>':'')+(on?'<button type="button" class="nm-set-link" data-c="1">غيّر الرمز</button>':'');
+ var bt=h.querySelector('[data-b]');if(bt)bt.onclick=function(){if(bioOn()){setBio(0);tr('lock_bio_set',{on:0});paintSet();return;}askBio('أكد بصمتك',function(r){if(r){setBio(1);tr('lock_bio_set',{on:1});try{window.NamaaSnack&&NamaaSnack('تقدر تفتح نماء بالبصمة دلوقتي.',{kind:'ok'});}catch(e){}}paintSet();});};
  h.querySelector('.toggle').onclick=function(){if(!get()){pad({mode:'set',done:function(r){paintSet();if(r)try{window.NamaaSnack&&NamaaSnack('القفل اتشغّل.',{kind:'ok'});}catch(e){}}});}
   else pad({mode:'verify',title:'اكتب الرمز عشان تشيل القفل',done:function(r){if(r&&get()){try{localStorage.removeItem(K);}catch(e){}tr('lock_off',{});}paintSet();}});};
  var c=h.querySelector('[data-c]');if(c)c.onclick=function(){pad({mode:'verify',title:'اكتب رمزك الحالي',done:function(r){if(r)pad({mode:'set',title:'اختار الرمز الجديد',done:function(r2){paintSet();if(r2)try{window.NamaaSnack&&NamaaSnack('الرمز اتغيّر.',{kind:'ok'});}catch(e){}}});}});};}
@@ -5746,7 +5756,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=369;window.NM_VERSION='36.9';
+window.NM_BUILD=370;window.NM_VERSION='37.0';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
