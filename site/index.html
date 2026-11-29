@@ -968,7 +968,7 @@ var CONTACT = {
     : 'https://wa.me/?text=' + encodeURIComponent('جرّب نماء، تطبيق مجاني بيوريك صافي ثروتك وينظّم ميزانيتك: https://nama-app-site.pages.dev/?s=wa2');
   wa.href = waHref; waFoot.href = waHref;
   if (!CONTACT.whatsapp) {
-    document.getElementById('wa-text').textContent = 'ابعت نماء لصاحبك على واتساب';
+    wa.parentNode.removeChild(wa);
     waFoot.setAttribute('aria-label', 'شارك نماء على واتساب');
   }
 
