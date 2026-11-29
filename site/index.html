@@ -577,6 +577,17 @@ main:focus{outline:none}
 @media (max-width:600px){.bowlhub{aspect-ratio:.95}.bw-bowl{width:74%}.bw-t svg{width:44px;height:44px;padding:11px}.bw-sum small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.bw-t svg{animation:none}.bw-drop{display:none}}
 .hx-trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:18px 0 0;padding:0;font-size:14px;font-weight:600;color:var(--ink-2)}.hx-trust li{display:flex;align-items:center;gap:6px}.hx-trust li::before{content:"";width:16px;height:16px;flex:none;background:var(--green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* رحلتك: لعبة على الخريطة */
+.jr{grid-template-columns:1fr!important;max-width:760px;margin-inline:auto}
+.jr-node{cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.jr-node:hover .jr-dot{transform:scale(1.08)}
+.jr-node .jr-dot{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.jr-node.pop .jr-dot{animation:jrPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes jrPop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.jr-say{text-align:center;font-size:16px;color:var(--ink-2);margin:8px 0 18px;min-height:24px}
+.jr-say b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.jr-node.pop .jr-dot{animation:none}}
 </style>
 </head>
 <body>
@@ -752,30 +763,20 @@ main:focus{outline:none}
     <div class="reveal" style="text-align:center">
       <span class="eyebrow">رحلتك</span>
       <h2 class="h2" id="jr-t">إنت فين<br><em>النهارده؟</em></h2>
-      <p class="lead" style="margin-inline:auto">اختار مرحلتك، وشوف خطوتك الجاية. خلّص مهامها وانتقل للمرحلة اللي بعدها.</p>
-      <div class="jr-pick" role="group" aria-label="اختار المرحلة اللي إنت فيها" id="jr-pick"></div>
+      <p class="lead" style="margin-inline:auto">دوس على المحطة اللي إنت فيها في الخريطة.</p>
     </div>
     <div class="jr reveal">
       <div class="jr-map">
         <div class="jr-track" id="jr-track">
           <svg class="jr-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="jr-segs"></g></svg>
         </div>
+        <p class="jr-say" id="jr-goal" aria-live="polite"></p>
         <div class="jr-xp">
           <div class="jr-xp-top"><span>قربك من الحرية المالية</span><b id="jr-pct">0%</b></div>
           <div class="jr-bar" role="progressbar" aria-label="قربك من الحرية المالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="jr-bar"><i></i></div>
         </div>
       </div>
-      <div class="jr-card" id="jr-card" aria-live="polite">
-        <span class="jr-lvl" id="jr-lvl"></span>
-        <h3 id="jr-name"></h3>
-        <p class="jr-goal" id="jr-goal"></p>
-        <ul class="jr-q" id="jr-q"></ul>
-        <div class="jr-win" id="jr-win"></div>
-        <div class="jr-foot">
-          <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">ابدأ مهامك في نماء</a>
-          <button type="button" class="btn btn-sec" id="jr-next">المرحلة الجاية</button>
-        </div>
-      </div>
+            </div>
     </div>
   </div>
 </section>
@@ -1102,7 +1103,7 @@ var CONTACT = {
   var KEY='nm-site-journey',st={cur:0,done:{}};
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv.cur==='number')st=sv;}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
-  var track=document.getElementById('jr-track'),pick=document.getElementById('jr-pick');
+  var track=document.getElementById('jr-track'),pick=null;
   if(!track)return;
   // أماكن النقط (RTL: المرحلة 1 يمين)
   var P=[[90,72],[70,30],[50,70],[30,28],[10,62]];
@@ -1118,11 +1119,9 @@ var CONTACT = {
     b.innerHTML='<span class="jr-dot"><span class="jr-pin">إنت هنا</span><span class="jr-in"></span></span><span class="jr-lb">'+s.n+'</span>';
     b.addEventListener('click',function(){go(i);});
     track.appendChild(b);nodes.push(b);
-    var c=document.createElement('button');c.type='button';c.textContent=s.n;c.addEventListener('click',function(){go(i);});
-    pick.appendChild(c);chips.push(c);
   });
   function cnt(i){var n=0,k=st.done[i]||[];for(var j=0;j<3;j++)if(k[j])n++;return n;}
-  function pct(){var L=ST.length-1;if(st.cur>=L)return 100;return Math.round((st.cur+cnt(st.cur)/3)*100/L);}
+  function pct(){return Math.round(st.cur*100/(ST.length-1));}
   function render(anim){
     var c=st.cur,s=ST[c];
     nodes.forEach(function(b,i){
@@ -1135,25 +1134,10 @@ var CONTACT = {
     segs.forEach(function(x,i){x.classList.toggle('on',i<c);});
     var p=pct();document.getElementById('jr-pct').textContent=p+'%';
     var bar=document.getElementById('jr-bar');bar.setAttribute('aria-valuenow',p);bar.firstChild.style.width=p+'%';
-    document.getElementById('jr-lvl').textContent='المرحلة '+(c+1)+' من '+ST.length;
-    document.getElementById('jr-name').textContent=s.n;
-    document.getElementById('jr-goal').textContent=s.g;
-    var ul=document.getElementById('jr-q');ul.innerHTML='';
-    s.q.forEach(function(q,j){
-      var li=document.createElement('li'),b=document.createElement('button');b.type='button';
-      var on=!!(st.done[c]&&st.done[c][j]);b.setAttribute('aria-pressed',String(on));
-      b.innerHTML='<span class="bx">'+CHK+'</span><span><b>'+q[0]+'</b><small>'+q[1]+'</small></span><span class="xp">+10 نقط</span>';
-      b.addEventListener('click',function(){st.done[c]=st.done[c]||[];st.done[c][j]=!st.done[c][j];save();var was=cnt(c)===3;render();if(was&&st.done[c][j])burst();});
-      li.appendChild(b);ul.appendChild(li);
-    });
-    var all=cnt(c)===3,w=document.getElementById('jr-win'),nx=document.getElementById('jr-next');
-    w.classList.toggle('show',all);
-    w.textContent=all?(c<ST.length-1?'برافو! خلصت مرحلة «'+s.n+'». المرحلة الجاية اتفتحت: «'+ST[c+1].n+'».':'وصلت! دخلك السلبي بقى بيصرف عليك. كمّل حافظ على اللي بنيته.'):'';
-    nx.hidden=c>=ST.length-1;
-    nx.className='btn '+(all?'btn-pri':'btn-sec');
+    document.getElementById('jr-goal').innerHTML='<b>'+s.n+'</b> · '+s.g.replace('الهدف: ','');
+    if(anim){var nd=nodes[c];nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop');if(c===ST.length-1)burst();}
   }
-  function go(i){st.cur=i;save();render();}
-  document.getElementById('jr-next').addEventListener('click',function(){if(st.cur<ST.length-1)go(st.cur+1);});
+  function go(i){st.cur=i;save();render(true);}
   function burst(){
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var card=document.getElementById('jr-card'),cols=['var(--green)','var(--gold)','#3FA673','#E0B35A'];
