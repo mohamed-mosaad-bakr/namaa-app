@@ -589,6 +589,9 @@ main:focus{outline:none}
 @keyframes jrPop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 .jr-say{text-align:center;font-size:16px;color:var(--ink-2);margin:8px 0 18px;min-height:24px}
 .jr-say b{color:var(--ink)}
+.jr-next{display:block;max-width:440px;margin:14px auto 0;padding:14px 16px;border-radius:16px;background:var(--surface,rgba(127,127,127,.08));border:1px solid var(--line);text-align:start;font-size:15px;line-height:1.6}
+.jr-next small{display:block;font-size:13px;font-weight:700;color:var(--green);margin-bottom:2px}
+.jr-next span{display:block;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.jr-node.pop .jr-dot{animation:none}}
 
 /* كلّمنا: مقفول افتراضيًا */
@@ -776,7 +779,7 @@ main:focus{outline:none}
     <div class="reveal" style="text-align:center">
       <span class="eyebrow">رحلتك</span>
       <h2 class="h2" id="jr-t">إنت فين<br><em>النهارده؟</em></h2>
-      <p class="lead" style="margin-inline:auto">دوس على المحطة اللي إنت فيها في الخريطة.</p>
+      <p class="lead" style="margin-inline:auto">نماء مش بس بيعدّ فلوسك. بيقولك إنت في أنهي مرحلة، وإيه الخطوة الجاية اللي تنقلك للي بعدها.<br>اختار مرحلتك على الخريطة.</p>
     </div>
     <div class="jr reveal">
       <div class="jr-map">
@@ -1150,7 +1153,7 @@ var CONTACT = {
     segs.forEach(function(x,i){x.classList.toggle('on',i<c);});
     var p=pct();document.getElementById('jr-pct').textContent=p+'%';
     var bar=document.getElementById('jr-bar');bar.setAttribute('aria-valuenow',p);bar.firstChild.style.width=p+'%';
-    document.getElementById('jr-goal').innerHTML='<b>'+s.n+'</b> · '+s.g.replace('الهدف: ','');
+    document.getElementById('jr-goal').innerHTML='<b>'+s.n+'</b> · '+s.g.replace('الهدف: ','')+'<span class="jr-next"><small>خطوتك الجاية في نماء</small><b>'+s.q[0][0]+'</b><span>'+s.q[0][1]+'</span></span>';
     if(anim){var nd=nodes[c];nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop');if(c===ST.length-1)burst();}
   }
   function go(i){st.cur=i;save();render(true);}
