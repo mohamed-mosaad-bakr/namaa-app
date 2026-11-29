@@ -20,6 +20,7 @@
 <meta name="twitter:image" content="https://nama-app-site.pages.dev/og.png">
 <link rel="canonical" href="https://nama-app-site.pages.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231E6B45%22/%3E%3Cg transform=%22translate%2871.7 79.7%29 scale%281.44%29%22%3E%3Cpath fill=%22%23F5EFE5%22 d=%22M24.39 108A104 104 0 1 0 231.61 108A19 19 0 0 0 193.61 108A66 66 0 1 1 62.39 108A19 19 0 0 0 24.39 108Z%22/%3E%3Cpath fill=%22%23A8D58A%22 d=%22M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z%22/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:'PingAR LT';src:url(fonts/pingar-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'PingAR LT';src:url(fonts/pingar-800.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
 /* ============================================================
@@ -440,6 +441,35 @@ main:focus{outline:none}
 .c4 .tk-chip{inset-inline-start:auto;inset-inline-end:16px;transform:rotate(-3deg)}
 @media (max-width:1000px){.talk{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.talk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding-inline:20px;padding-bottom:8px;scrollbar-width:none}.talk::-webkit-scrollbar{display:none}.tk{flex:0 0 82%;scroll-snap-align:center}.tk h3{font-size:28px}}
+
+/* ===== Hero: الحبّة اللي بتتفتح على شجرة بتكبر ===== */
+.hx{--fs:min(15vh,10.5vw);padding-block:clamp(40px,8vh,96px) clamp(56px,9vh,104px);min-height:min(100svh,980px);display:flex;align-items:center;text-align:center}
+.hx::before{display:none}
+.hx .wrap{display:flex!important;flex-direction:column;align-items:center;position:relative;z-index:1;width:100%}
+.hx-lines{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);color:#fff;opacity:0;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hx-lines{color:rgba(255,255,255,.06)}}
+:root[data-theme="dark"] .hx-lines{color:rgba(255,255,255,.06)}
+.hx-word{display:flex;align-items:center;justify-content:center;gap:.03em;font-size:var(--fs)!important;line-height:1!important;font-weight:800!important;letter-spacing:0!important;margin:16px 0 0;color:var(--ink);white-space:nowrap}
+.hx-a,.hx-b{display:block;padding-block:.08em}
+.hx-b{color:var(--green)}
+.hx-pill{position:relative;display:block;flex:none;height:.92em;width:2.5em;border-radius:999px;overflow:hidden;background:#cfe3d6;transform:translateZ(0)}
+.hx-pill video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.hx-hair{position:absolute;inset:0;background:var(--ink);opacity:0}
+.hx-sub{max-width:38rem;margin-top:28px;font-size:clamp(16px,1.6vw,19px);color:var(--ink-2);text-wrap:pretty}
+.hx .hero-ctas{justify-content:center;margin-top:28px}
+.hx .hero-note{justify-content:center;text-align:start}
+@media (max-width:720px){
+  .hx{--fs:min(17vw,8.2vh);min-height:auto;padding-block:20px 48px}
+  .hx .eyebrow{margin-top:0}
+  .hx-sub{margin-top:18px;font-size:15px}
+  .hx .hero-ctas{margin-top:18px}
+  .hx-word{flex-direction:column;gap:.04em;width:100%}
+  .hx-pill{width:100%;height:auto;aspect-ratio:2.6;font-size:inherit}
+  .hx .hero-ctas{width:100%}
+}
+.js .hx-in{opacity:0;transform:translateY(24px)}
+.hx-in.on{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.js .hx-in{opacity:1;transform:none}.hx-lines{opacity:1}}
 </style>
 </head>
 <body>
@@ -475,44 +505,29 @@ main:focus{outline:none}
 <main id="main" tabindex="-1">
 
 <!-- ============ 2. الواجهة (Hero) ============ -->
-<section class="hero" id="hero" aria-labelledby="hero-t">
+<section class="hero hx" id="hero" aria-labelledby="hero-t">
+  <svg class="hx-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-100 900 C 200 700, 500 420, 1600 80" stroke-width="1.2" opacity="0.55"/><path d="M-10 880 C 270 660, 560 430, 1600 135" stroke-width="2.1" opacity="0.70"/><path d="M80 860 C 340 620, 620 440, 1600 190" stroke-width="3.0" opacity="0.85"/><path d="M170 840 C 410 580, 680 450, 1600 245" stroke-width="3.9" opacity="0.55"/><path d="M260 820 C 480 540, 740 460, 1600 300" stroke-width="1.2" opacity="0.70"/><path d="M350 800 C 550 500, 800 470, 1600 355" stroke-width="2.1" opacity="0.85"/><path d="M440 780 C 620 460, 860 480, 1600 410" stroke-width="3.0" opacity="0.55"/><path d="M530 760 C 690 420, 920 490, 1600 465" stroke-width="3.9" opacity="0.70"/><path d="M620 740 C 760 380, 980 500, 1600 520" stroke-width="1.2" opacity="0.85"/><path d="M710 720 C 830 340, 1040 510, 1600 575" stroke-width="2.1" opacity="0.55"/><path d="M800 700 C 900 300, 1100 520, 1600 630" stroke-width="3.0" opacity="0.70"/><path d="M890 680 C 970 260, 1160 530, 1600 685" stroke-width="3.9" opacity="0.85"/><path d="M980 660 C 1040 220, 1220 540, 1600 740" stroke-width="1.2" opacity="0.55"/><path d="M1070 640 C 1110 180, 1280 550, 1600 795" stroke-width="2.1" opacity="0.70"/></g></svg>
   <div class="wrap">
-    <div>
-      <span class="eyebrow">تطبيق مصري مجاني لفلوسك</span>
-      <h1 id="hero-t">من أول جنيه دين <em>لحد الحرية المالية</em></h1>
-      <p class="lead">نماء بيمسك إيدك من المرحلة اللي إنت فيها النهارده. بيوريك صافي ثروتك الحقيقي، وبينظّم ميزانيتك وديونك، وبيحسبلك دخلك السلبي وهو بيكبر شهر ورا شهر.</p>
-      <div class="hero-ctas" id="download">
-        <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">
+    <span class="eyebrow hx-in">تطبيق مصري مجاني لفلوسك</span>
+    <h1 id="hero-t" class="hx-word" aria-label="فلوسك بتكبر">
+      <span class="hx-a" aria-hidden="true">فلوسك</span>
+      <span class="hx-pill" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_084140_0b1278a9-189f-4d9e-9a36-00f6a21e4788.mp4"></video><i class="hx-hair"></i></span>
+      <span class="hx-b" aria-hidden="true">بتكبر</span>
+    </h1>
+    <p class="hx-sub hx-in">من أول جنيه دين لحد الحرية المالية. نماء بيوريك صافي ثروتك، وبينظّم ميزانيتك وديونك، وبيحسبلك دخلك السلبي وهو بيكبر شهر ورا شهر.</p>
+    <div class="hero-ctas hx-in" id="download">
+      <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           افتح نماء دلوقتي
         </a>
-      </div>
-      <p class="alt-link">على أندرويد؟ <a href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-33.9.apk">نزّل التطبيق مباشرة</a></p>
-      <p class="hero-note">
+    </div>
+    <p class="alt-link hx-in">على أندرويد؟ <a href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-33.9.apk">نزّل التطبيق مباشرة</a></p>
+    <p class="hero-note hx-in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         بياناتك بتفضل على موبايلك، ولو فعّلت المزامنة بتتشفّر بباسوردك قبل ما تطلع منه.
       </p>
-      <ol class="steps" aria-label="مراحل الرحلة اللي نماء بيمشيها معاك">
-        <li><div class="bar"></div><span>مديون</span></li>
-        <li><div class="bar"></div><span>بتصرف كل اللي بييجي</span></li>
-        <li><div class="bar"></div><span>بتحوّش</span></li>
-        <li><div class="bar"></div><span>بتستثمر</span></li>
-        <li><div class="bar"></div><span>حرية مالية</span></li>
-      </ol>
-    </div>
-
-    <div class="hero-vis">
-      <figure class="device">
-        <img src="shots/home.webp" width="600" height="1298" alt="الشاشة الرئيسية في نماء: صافي الثروة ١,٥٢٠,٠٠٠ ج.م، والدخل السلبي ٩,٠٣٨ ج.م في الشهر (بيانات مثال)">
-      </figure>
-      <div class="callout" aria-hidden="true">
-        <span class="callout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span>
-        <span><b>9,115 ج.م دخل سلبي كل شهر</b><small>إيجار وتوزيعات وأرباح بنك</small></span>
-      </div>
-    </div>
   </div>
 </section>
-
 
 <!-- ============ 2b. كل ده في مكان واحد ============ -->
 <section class="band plats" aria-labelledby="pl-t">
@@ -1058,6 +1073,34 @@ var CONTACT = {
     ws.forEach(function(w,i){ if(i<n) w.classList.add('on'); }); }
   addEventListener('scroll',function(){ if(!busy){busy=true;requestAnimationFrame(upd);} },{passive:true});
   addEventListener('resize',upd); upd();
+})();
+</script>
+<script>
+/* Hero: خط رفيع بيتفتح لحبّة فيها شجرة بتكبر */
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var hx=document.querySelector('.hx'); if(!hx) return;
+  var pill=hx.querySelector('.hx-pill'), hair=hx.querySelector('.hx-hair'), w=hx.querySelector('.hx-word'), lines=hx.querySelector('.hx-lines');
+  var ins=[].slice.call(hx.querySelectorAll('.hx-in')), vid=pill.querySelector('video');
+  function show(){ ins.forEach(function(e,i){ setTimeout(function(){ e.classList.add('on'); }, i*120); }); }
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm || !pill.animate){ if(vid&&rm){vid.removeAttribute('autoplay');vid.pause();} show(); return; }
+  var mob=matchMedia('(max-width:720px)').matches, E=['cubic-bezier(.5,0,.3,1)','cubic-bezier(.45,0,.3,1)','cubic-bezier(.4,0,.2,1)'];
+  function go(){
+    var T=2100;
+    if(!mob){
+      pill.animate([{width:'.012em',clipPath:'inset(50% 0)',easing:E[0]},{width:'.012em',clipPath:'inset(0% 0)',offset:.14,easing:E[0]},{width:'.16em',offset:.3,easing:E[1]},{width:'.92em',offset:.58,easing:E[2]},{width:'2.5em'}],{duration:T,fill:'both'});
+      w.animate([{gap:'.026em'},{gap:'.026em',offset:.14},{gap:'.05em',offset:.58},{gap:'.03em'}],{duration:T,fill:'both'});
+    }else{
+      var fw=pill.getBoundingClientRect().width, fh=fw/2.6;
+      pill.style.aspectRatio='auto';
+      pill.animate([{height:'1.5px',clipPath:'inset(0 50%)',easing:E[0]},{height:'1.5px',clipPath:'inset(0 0%)',offset:.14,easing:E[0]},{height:(fh*.1)+'px',offset:.3,easing:E[1]},{height:(fh*.55)+'px',offset:.58,easing:E[2]},{height:fh+'px'}],{duration:T,fill:'both'});
+    }
+    hair.animate([{opacity:1},{opacity:1,offset:.14},{opacity:0,offset:.3},{opacity:0}],{duration:T,fill:'both'});
+    lines.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1,offset:.78},{opacity:1}],{duration:T,fill:'both'});
+    setTimeout(show, T*.55);
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ requestAnimationFrame(go); });
 })();
 </script>
 </body>
