@@ -11,7 +11,7 @@ print('icon size',size)
 for k in KEYS:
     im=Image.open(os.path.join(icons,k+'.png')).convert('RGBA').resize(size,Image.LANCZOS)
     im.save(os.path.join(mip,'ic_launcher_'+k+'.png'))
-Image.open(os.path.join(icons,'namaa.png')).convert('RGBA').resize(size,Image.LANCZOS).save(os.path.join(mip,'ic_launcher.png'))
+Image.open(os.path.join(icons,'laylid.png')).convert('RGBA').resize(size,Image.LANCZOS).save(os.path.join(mip,'ic_launcher.png'))
 # manifest: add an alias per new key (disabled), cloned from Icon_amber
 mf=os.path.join(dec,'AndroidManifest.xml');m=open(mf,encoding='utf-8').read()
 tpl=re.search(r'<activity-alias[^>]*Icon_amber".*?</activity-alias>',m,re.S).group(0)
