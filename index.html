@@ -1233,6 +1233,7 @@ const renderAssetTable=()=>{const roots=filteredAssets.filter(a=>!a.parentId&&st
   React.createElement("div",{className:"nm-tr nm-tfoot",role:"row"},cell("الإجمالي",'n'),cell(fmt(tot),'v','num strong'),cell(tinc>0?'+'+fmt(tinc):'—','i','num'),cell('','g','num'),cell('','c','num hide-sm'))));};
 /* NAMAA_DONUT: عرض «دايرة» في الأصول */
 const DN_C=['var(--nm-accent)','#E0A030','#4F7CAC','#D9534F','#8E6BB8','#3BA99C','#C46A8A','#7A8B3C'];
+const imgColor=src=>{const C=window.__nmImgC||(window.__nmImgC={});const k=src.length+':'+src.slice(-48);if(k in C)return C[k];C[k]=null;const im=new Image();im.onload=()=>{let out='';try{const n=24,cv=document.createElement('canvas');cv.width=cv.height=n;const x=cv.getContext('2d');x.drawImage(im,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const B={};for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],Bl=d[i+2];if(d[i+3]<128)continue;const mx=Math.max(R,G,Bl),mn=Math.min(R,G,Bl);if(mx<50||(mx-mn)/mx<0.3)continue;const q=(R>>5)+'-'+(G>>5)+'-'+(Bl>>5);const o=B[q]||(B[q]={n:0,r:0,g:0,b:0});o.n++;o.r+=R;o.g+=G;o.b+=Bl;}const top=Object.values(B).sort((p,q)=>q.n-p.n)[0];if(top&&top.n>=n*n*0.06)out='rgb('+Math.round(top.r/top.n)+','+Math.round(top.g/top.n)+','+Math.round(top.b/top.n)+')';}catch(e){}C[k]=out;if(out)setStockPrices(p=>({...p}));};im.onerror=()=>{C[k]='';};im.src=src;return null;};
 const renderAssetDonut=()=>{const h=React.createElement;const roots=filteredAssets.filter(a=>!a.parentId&&stockOk(a));
  const NOTAG='من غير تاج';const tagOf=a=>{const t=(a.tags||[]).find(Boolean);if(t)return t;const k=a.hasSubAssets?kidsOf(a.id).find(c=>(c.tags||[]).length):null;return k?k.tags[0]:NOTAG;};
  const tagAv=(t,sz)=>{const m=AV_META[t];return h("span",{"aria-hidden":true,style:{width:sz+'px',height:sz+'px',borderRadius:Math.round(sz*.3)+'px',background:m?m[1]:'#F2F2F2',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:Math.round(sz*.5)+'px',fontWeight:700,color:'#3f3f3f',flexShrink:0}},m?m[0]:(t===NOTAG?'·':t.slice(0,1)));};
@@ -1244,7 +1245,7 @@ const renderAssetDonut=()=>{const h=React.createElement;const roots=filteredAsse
  if(!items.length)return h("div",{className:"nm-dn"},seg);
  const tot=items.reduce((t,x)=>t+x.v,0);
  let segs=items.slice(0,7);if(items.length>7){segs.push({id:null,v:items.slice(7).reduce((t,x)=>t+x.v,0)});}
- segs=segs.map((x,i)=>Object.assign({},x,{c:DN_C[i%8],p:x.v/tot}));
+ segs=segs.map((x,i)=>Object.assign({},x,{c:(x.a&&x.a.image&&imgColor(x.a.image))||DN_C[i%8],p:x.v/tot}));
  const sel=(donutSel!=null&&segs.find(x=>x.id!=null&&x.id===donutSel))||null;
  const pick=x=>{const nx=donutSel===x.id?null:x.id;setDonutSel(nx);try{nx!=null&&window.NamaaTrack&&NamaaTrack('asset_donut_pick',{has_kids:x.kids.length?1:0,by:donutBy});}catch(e){}};
  const S=300,cx=150,cy=150,R=118,r=70;let ang=0;const pt=(rad,t)=>[+(cx+rad*Math.sin(t)).toFixed(2),+(cy-rad*Math.cos(t)).toFixed(2)];
@@ -5756,7 +5757,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=370;window.NM_VERSION='37.0';
+window.NM_BUILD=372;window.NM_VERSION='37.2';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
