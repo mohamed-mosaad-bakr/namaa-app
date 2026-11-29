@@ -588,6 +588,15 @@ main:focus{outline:none}
 .jr-say{text-align:center;font-size:16px;color:var(--ink-2);margin:8px 0 18px;min-height:24px}
 .jr-say b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.jr-node.pop .jr-dot{animation:none}}
+
+/* كلّمنا: مقفول افتراضيًا */
+.ct-fold{max-width:960px;margin-inline:auto}
+.ct-fold>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:17px;cursor:pointer;width:max-content;margin-inline:auto;transition:background-color .3s cubic-bezier(.22,1,.36,1)}
+.ct-fold>summary::-webkit-details-marker{display:none}
+.ct-fold>summary:hover{background:var(--surface-2)}
+.ct-fold>summary svg{width:20px;height:20px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ct-fold[open]>summary{margin-bottom:28px}
+.ct-fold[open]>summary svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -853,6 +862,8 @@ main:focus{outline:none}
       <span class="eyebrow">كلّمنا</span>
       <h2 class="h2" id="ct-t">عندك اقتراح<br><em>أو مشكلة؟</em></h2>
     </div>
+    <details class="ct-fold reveal">
+      <summary><span>اكتب لنا رسالة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="contact">
       <form class="form" id="form" novalidate>
         <div class="field" id="f-name">
@@ -888,10 +899,9 @@ main:focus{outline:none}
         </a>
       </aside>
     </div>
+    </details>
   </div>
 </section>
-
-</main>
 
 </main>
 
