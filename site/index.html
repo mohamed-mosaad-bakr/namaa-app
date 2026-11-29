@@ -558,6 +558,23 @@ main:focus{outline:none}
 @keyframes hb2Float{from{transform:translate(-50%,-50%) translateY(-4px)}to{transform:translate(-50%,-50%) translateY(4px)}}
 @media (max-width:600px){.hub2{aspect-ratio:.9;border-radius:24px}.hb2-cap{top:calc(48% + 62px);font-size:12px}.hb2-t svg{width:42px;height:42px;padding:11px;border-radius:13px}.hb2-t span{font-size:11px}.hb2-orbit.o2{width:92%}.hb2-orbit.o1{width:58%}.hb2-glow{width:100%}}
 @media (prefers-reduced-motion:reduce){.hb2-t,.hb2-glow{animation:none}}
+
+/* المصادر بتقع في نون نماء وتتجمع */
+.bowlhub{position:relative;width:min(820px,100%);aspect-ratio:1.55;margin:24px auto 40px}
+.bw-list{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.bw-t{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center}
+.bw-t svg{position:relative;z-index:1;width:56px;height:56px;padding:15px;border-radius:50%;background:var(--surface);color:var(--green);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.08);animation:bwBob 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes bwBob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.bw-drop{position:absolute;top:50%;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--green);opacity:0;animation:bwDrop 3.6s cubic-bezier(.55,0,.75,.2) infinite;animation-delay:var(--d)}
+@keyframes bwDrop{0%{opacity:0;transform:translateY(0) scale(.6)}12%{opacity:.9}70%{opacity:.9}100%{opacity:0;transform:translateY(var(--fall,220px)) scale(1)}}
+.bw-bowl{position:absolute;left:50%;bottom:0;width:46%;transform:translateX(-50%)}
+.bw-bowl svg{display:block;width:100%;height:auto;overflow:visible}
+.bw-bowl path{fill:var(--green);filter:drop-shadow(0 18px 30px color-mix(in srgb,var(--green) 35%,transparent))}
+.bw-sum{position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.bw-sum small{font-size:13px;color:var(--ink-2);font-weight:600}
+.bw-sum b{font-size:clamp(20px,2.6vw,30px);font-weight:800;color:var(--ink)}
+@media (max-width:600px){.bowlhub{aspect-ratio:.95}.bw-bowl{width:74%}.bw-t svg{width:44px;height:44px;padding:11px}.bw-sum small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.bw-t svg{animation:none}.bw-drop{display:none}}
 </style>
 </head>
 <body>
@@ -624,13 +641,12 @@ main:focus{outline:none}
       <h2 class="h2" id="pl-t">كل فلوسك<br><em>في رقم واحد</em></h2>
       <p class="lead" style="margin-inline:auto">أسهمك على ثاندر، وحصصك في Safe وأمتار وفريدة، ودهبك، وحسابك في البنك، والكاش اللي في البيت. نماء بيجمعهم في رقم واحد.</p>
     </div>
-    <div class="hub2 reveal" role="img" aria-label="ثاندر وSafe وأمتار وفريدة والدهب والبنوك والكاش والدولار، كلهم بيتجمعوا في نماء في رقم واحد">
-      <div class="hb2-grid" aria-hidden="true"></div>
-      <div class="hb2-glow" aria-hidden="true"></div>
-      <span class="hb2-orbit o1" aria-hidden="true"></span><span class="hb2-orbit o2" aria-hidden="true"></span>
-      <div class="hb2-core" aria-hidden="true"><svg viewBox="0 18 256 220" aria-hidden="true"><path class="lb" d="M34.09 104A98 98 0 1 0 221.91 104A13.09 13.09 0 0 0 195.73 104A68 68 0 1 1 60.27 104A13.09 13.09 0 0 0 34.09 104Z"/><path class="ls" d="M128 96A42.34 42.34 0 0 1 91.56 45.84A42.34 42.34 0 0 1 128 96ZM128 96A42.34 42.34 0 0 1 164.44 45.84A42.34 42.34 0 0 1 128 96Z"/></svg></div>
-      <p class="hb2-cap" aria-hidden="true">صافي ثروتك في رقم واحد</p>
-      <ul class="hb2-list" aria-hidden="true"><li class="hb2-t" style="--x:26%;--y:14%;--d:0.0s" title="ثاندر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></li><li class="hb2-t" style="--x:74%;--y:12%;--d:0.4s" title="Safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg></li><li class="hb2-t" style="--x:9%;--y:42%;--d:0.8s" title="أمتار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></svg></li><li class="hb2-t" style="--x:91%;--y:40%;--d:1.2s" title="فريدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></li><li class="hb2-t" style="--x:14%;--y:74%;--d:1.6s" title="دهب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12l2 8H4z"/><path d="M9 10l1.5-5h3L15 10"/></svg></li><li class="hb2-t" style="--x:86%;--y:72%;--d:2.0s" title="بنوك إسلامية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3 4 8h16z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></li><li class="hb2-t" style="--x:36%;--y:90%;--d:2.4s" title="كاش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></li><li class="hb2-t" style="--x:64%;--y:92%;--d:2.8s" title="دولار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M17 7.5C17 5.6 14.8 5 12 5s-5 1.2-5 3.3S9 11 12 12s5 1.8 5 3.8S14.8 19 12 19s-5-.8-5-3"/></svg></li></ul>
+    <div class="bowlhub reveal" role="img" aria-label="ثاندر وSafe وأمتار وفريدة والدهب والبنوك والكاش والدولار، كلهم بيقعوا في نماء ويتجمعوا في رقم واحد">
+      <ul class="bw-list" aria-hidden="true"><li class="bw-t" title="ثاندر" style="--x:8.0%;--y:34.0%;--d:0.00s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="Safe" style="--x:20.0%;--y:23.2%;--d:0.45s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="أمتار" style="--x:32.0%;--y:16.0%;--d:0.90s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="فريدة" style="--x:44.0%;--y:12.4%;--d:1.35s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="دهب" style="--x:56.0%;--y:12.4%;--d:1.80s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12l2 8H4z"/><path d="M9 10l1.5-5h3L15 10"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="بنوك إسلامية" style="--x:68.0%;--y:16.0%;--d:2.25s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3 4 8h16z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="كاش" style="--x:80.0%;--y:23.2%;--d:2.70s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><i class="bw-drop"></i></li><li class="bw-t" title="دولار" style="--x:92.0%;--y:34.0%;--d:3.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M17 7.5C17 5.6 14.8 5 12 5s-5 1.2-5 3.3S9 11 12 12s5 1.8 5 3.8S14.8 19 12 19s-5-.8-5-3"/></svg><i class="bw-drop"></i></li></ul>
+      <div class="bw-bowl" aria-hidden="true">
+        <svg viewBox="20 90 216 170"><path d="M34.09 104A98 98 0 1 0 221.91 104A13.09 13.09 0 0 0 195.73 104A68 68 0 1 1 60.27 104A13.09 13.09 0 0 0 34.09 104Z"/></svg>
+        <span class="bw-sum"><small>صافي ثروتك</small><b>رقم واحد</b></span>
+      </div>
     </div>
     <p class="pl-note">الأسامي دي ملك أصحابها، ونماء مش تابع لأي شركة منهم. إنت اللي بتكتب أصولك بنفسك.</p>
   </div>
@@ -1204,6 +1220,12 @@ var CONTACT = {
 (function(){var v=document.querySelector('.fin-pill video');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var go=function(){if(v.src)return;v.src=v.getAttribute('data-src');v.play&&v.play().catch(function(){});};
 if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{rootMargin:'300px'}).observe(v);}else go();})();
+</script>
+<script>
+/* المسافة اللي النقطة بتقعها لحد النون */
+(function(){var h=document.querySelector('.bowlhub');if(!h)return;function f(){var bb=h.querySelector('.bw-bowl').getBoundingClientRect(),tgt=bb.top+bb.height*.42;
+[].forEach.call(h.querySelectorAll('.bw-t'),function(t){var r=t.querySelector('svg').getBoundingClientRect();t.style.setProperty('--fall',Math.max(40,tgt-(r.top+r.height/2))+'px');});}
+f();addEventListener('resize',f);addEventListener('load',f);})();
 </script>
 </body>
 </html>
