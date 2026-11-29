@@ -576,6 +576,7 @@ main:focus{outline:none}
 .bw-sum b{font-size:clamp(20px,2.6vw,30px);font-weight:800;color:var(--ink)}
 @media (max-width:600px){.bowlhub{aspect-ratio:.95}.bw-bowl{width:74%}.bw-t svg{width:44px;height:44px;padding:11px}.bw-sum small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.bw-t svg{animation:none}.bw-drop{display:none}}
+.hx-trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:18px 0 0;padding:0;font-size:14px;font-weight:600;color:var(--ink-2)}.hx-trust li{display:flex;align-items:center;gap:6px}.hx-trust li::before{content:"";width:16px;height:16px;flex:none;background:var(--green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E") center/16px no-repeat}
 </style>
 </head>
 <body>
@@ -620,13 +621,14 @@ main:focus{outline:none}
       <span class="hx-pill" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_084140_0b1278a9-189f-4d9e-9a36-00f6a21e4788.mp4"></video><i class="hx-hair"></i></span>
       <span class="hx-b" aria-hidden="true">للحرية المالية</span>
     </h1>
-    <p class="hx-sub hx-in">شوف صافي ثروتك الحقيقي، ورتّب ميزانيتك وديونك، وتابع دخلك السلبي شهر بشهر.</p>
+    <p class="hx-sub hx-in">تابع صرفك، وسدّد ديونك، وخلّي فلوسك تشتغل لك.</p>
     <div class="hero-ctas hx-in" id="download">
       <a class="btn btn-pri" href="https://namaa-app.pages.dev/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           افتح نماء دلوقتي
         </a>
     </div>
+    <ul class="hx-trust hx-in" aria-label="ليه تثق في نماء"><li>مجاني</li><li>من غير إعلانات</li><li>بياناتك على موبايلك</li></ul>
     <p class="alt-link hx-in">على أندرويد؟ <a href="https://github.com/mohamed-mosaad-bakr/namaa-app/raw/main/namaa-33.9.apk">نزّل التطبيق مباشرة</a></p>
   </div>
 </section>
@@ -677,8 +679,8 @@ main:focus{outline:none}
       </article>
       <article class="card reveal">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/></svg></div>
-        <h3>اسأل نماء</h3>
-        <p>اسأل عن فلوسك بلغتك: «أبيع الدهب ولا أستنى؟»، «هخلص القرض إمتى؟». والإجابة مبنية على أرقامك.</p>
+        <h3>اسأل راشد</h3>
+        <p>راشد مساعدك جوه نماء. اسأله «أبيع الدهب ولا أستنى؟» وهيرد من أرقامك، أو قوله «صرفت 200 أكل» وهيسجّلها بعد ما توافق.</p>
       </article>
       <article class="card reveal">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2zM9 7h6"/></svg></div>
@@ -810,10 +812,10 @@ main:focus{outline:none}
 <section class="band" id="faq" aria-labelledby="faq-t">
   <div class="wrap">
     <div class="head reveal">
-      <h2 class="h2" id="faq-t">أسئلة<br><em>بتتكرر</em></h2>
+      <h2 class="h2" id="faq-t">أسئلة ممكن<br><em>تيجي في بالك</em></h2>
     </div>
     <div class="faq">
-      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">هل نماء مجاني فعلًا؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>أيوه. مفيش اشتراك ولا إعلانات. لو حبيت تستخدم «اسأل نماء» بتحط مفتاح من مزوّد ذكاء اصطناعي زي OpenRouter، وفيه منه مجاني من غير كارت.</p></div></div></div>
+      <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">هل نماء مجاني فعلًا؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>أيوه. مفيش اشتراك ولا إعلانات. لو حبيت تستخدم «راشد» بتحط مفتاح من مزوّد ذكاء اصطناعي زي OpenRouter، وفيه منه مجاني من غير كارت.</p></div></div></div>
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">بياناتي بتروح فين؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>بتفضل على موبايلك. لو فعّلت المزامنة عشان تفتح من جهاز تاني، بتتشفّر بباسوردك قبل ما تطلع من الموبايل، فمحدش يقدر يقراها غيرك. تنبيه: لو نسيت الباسورد، النسخة اللي على السحابة مش هترجع.</p></div></div></div>
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">محتاج أربط حسابي في البنك؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>لأ. إنت بتكتب أصولك بإيدك مرة واحدة، أو تستوردها من صورة أو ملف Excel. نماء بعدها بيحدّث أسعار الدهب والعملات والأسهم لوحده.</p></div></div></div>
       <div class="q reveal"><button type="button" aria-expanded="false" aria-controls="a4" id="q4">بيشتغل على آيفون؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>أيوه، من المتصفح. افتح نماء من Safari، ودوس مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وهيفتح زي أي تطبيق. على أندرويد تقدر كمان تنزّل التطبيق مباشرة.</p></div></div></div>
