@@ -471,6 +471,26 @@ function paintSet(){var h=document.getElementById('nm-lock-set');if(!h)return;va
 function scan(){var st=document.querySelector('.nm-settings');if(!st||document.getElementById('nm-lock-set'))return;var h=document.createElement('section');h.id='nm-lock-set';h.className='nm-theme nm-set';h.setAttribute('aria-labelledby','nmlk-h');st.appendChild(h);paintSet();}
 function boot(){var sch=0;new MutationObserver(function(){if(!sch){sch=1;requestAnimationFrame(function(){sch=0;scan();});}}).observe(document.body,{childList:true,subtree:true});scan();}
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
+/* عرض القفل على المستخدم الجديد في رابع جلسة (جلسة = فتح بعد 30 دقيقة غياب). بيظهر مرة واحدة بس. */
+var KS='nm-sess',KP='nm-lock-promo',GAP=1800000;
+function sess(){var o={n:0,t:0};try{o=JSON.parse(localStorage.getItem(KS)||'null')||o;}catch(e){}return o;}
+function bump(){var o=sess(),now=Date.now();if(!o.t||now-o.t>GAP)o.n=(o.n||0)+1;o.t=now;try{localStorage.setItem(KS,JSON.stringify(o));}catch(e){}return o.n;}
+function touch(){var o=sess();o.t=Date.now();try{localStorage.setItem(KS,JSON.stringify(o));}catch(e){}}
+function promo(){try{if(get()||localStorage.getItem(KP))return;var ob=JSON.parse(localStorage.getItem('nm-onb')||'null');if(!ob||!ob.done)return;}catch(e){return;}
+ if(sess().n<4)return;
+ if(el||document.hidden||(window.__nmSheetOpen||0)>0||document.querySelector('.nmtb-tour,.nmd-scrim,.nmo')||!window.NamaaDialog||!NamaaDialog.sheet){setTimeout(promo,15000);return;}
+ try{localStorage.setItem(KP,String(Date.now()));}catch(e){}
+ var bio=bioOK();tr('lock_promo',{action:'view',bio:bio?1:0});
+ NamaaDialog.sheet({title:'احمي أرقامك بقفل',html:'<p style="margin:0 0 16px;line-height:1.7">'+(bio?'نماء يقدر يطلب بصمتك أو رمز من 4 أرقام لما تفتحه، عشان محدش يشوف أرقامك لو مسك موبايلك.':'نماء يقدر يطلب رمز من 4 أرقام لما تفتحه، عشان محدش يشوف أرقامك لو مسك موبايلك.')+'</p><button type="button" class="nmb-btn sec" data-k="no" style="width:100%;margin-bottom:8px">مش دلوقتي</button><button type="button" class="nmb-btn" data-k="ok">شغّل القفل</button>',
+  onMount:function(root,close){(root.closest('.nmd-sheet')||root).addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;
+   if(b.dataset.k==='no'){tr('lock_promo',{action:'dismiss'});close();return;}
+   tr('lock_promo',{action:'accept'});
+   close(function(){pad({mode:'set',done:function(r){if(!r){paintSet();return;}
+    var fin=function(){paintSet();try{window.NamaaSnack&&NamaaSnack(bioOn()?'القفل اتشغّل، وتقدر تفتح بالبصمة.':'القفل اتشغّل. تقدر تغيّره من الإعدادات.',{kind:'ok'});}catch(e){}};
+    if(bioOK())askBio('أكد بصمتك عشان تفتح بيها',function(ok){if(ok){setBio(1);tr('lock_bio_set',{on:1});}fin();});else fin();}});});});}});}
+bump();
+document.addEventListener('visibilitychange',function(){if(document.hidden)touch();else{bump();setTimeout(promo,4000);}});
+setTimeout(promo,6000);
 window.NamaaLock={on:function(){return !!get();},lock:lockNow};
 })();
 </script>
@@ -5760,7 +5780,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=380;window.NM_VERSION='37.10';
+window.NM_BUILD=381;window.NM_VERSION='37.11';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
