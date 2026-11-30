@@ -9,8 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VC: '378'
-      VN: '37.8'
+      VC: '379'
+      VN: '37.9'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
