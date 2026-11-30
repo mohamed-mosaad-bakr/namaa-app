@@ -305,3 +305,10 @@ for perm in ['android.permission.USE_BIOMETRIC','android.permission.USE_FINGERPR
 open(mf,'w',encoding='utf-8').write(m)
 assert 'USE_BIOMETRIC' in m
 print('patched biometric bridge')
+
+# ---- Ship the current web app inside the APK (37.8) ----
+# The base APK carried build 263, whose first launch saved the old default theme ('namaa').
+import shutil
+_src=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','index.html')
+shutil.copyfile(_src,os.path.join(dec,'assets','index.html'))
+print('bundled current index.html into assets')
