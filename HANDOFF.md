@@ -172,3 +172,4 @@
 - كارت «ابدأ مع نماء»: «اخفي الخطوات» → تأكيد (لو لسه فيه خطوات) → snack فيه «تراجع». لو اتخفى وفاضل خطوات، بيظهر بانر «خطوات البداية» في المزيد (فوق «روحك وعقلك») بيرجّعه ويعمل spotlight عليه. `NamaaOnboard.hidden()` / `.left()`. GA4: `onboarding_card_hide{left}`, `onboarding_card_undo`, `onboarding_card_restore`.
 - خطوات الميزانية (`#nmg-off`): تأكيد + snack «تراجع».
 - `NamaaDialog.confirm`: أي رسالة فيها «تخفي» زرارها «اخفيها».
+- 37.36: إعادة صياغة 38 نعمة قديمة من قاف (فاضل awzi, nas, razzaq — الملف اتقطع).
