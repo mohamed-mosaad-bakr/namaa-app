@@ -5845,7 +5845,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=419;window.NM_VERSION='37.49';
+window.NM_BUILD=420;window.NM_VERSION='37.50';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
@@ -5991,7 +5991,7 @@ function snapshot(){
  return {text:o.join('\n'),net:net,tot:tot,debts:debtsTot,pas:pas};}
 /* ---------- المزودون: أي مفتاح ينفع (Gemini / OpenAI / Claude / OpenRouter / خادم متوافق مع OpenAI) ---------- */
 var PROVS=[
- {id:'openrouter',name:'OpenRouter',co:'ببلاش ومن غير كارت، وبيختار الموديل لوحده',rec:'الأسهل',def:'openrouter/free',hint:'sk-or-…',url:'https://openrouter.ai/keys',pre:/^sk-or-/},
+ {id:'openrouter',name:'OpenRouter',co:'مجاني ومن غير كارت',rec:'الأسهل',def:'openrouter/free',hint:'sk-or-…',url:'https://openrouter.ai/keys',pre:/^sk-or-/},
  {id:'gemini',name:'Gemini',co:'Google',def:'',hint:'AIza…',url:'https://aistudio.google.com/apikey',pre:/^(AIza|AQ\.)/},
  {id:'openai',name:'ChatGPT',co:'OpenAI',def:'gpt-4o-mini',hint:'sk-…',url:'https://platform.openai.com/api-keys',pre:/^sk-/},
  {id:'anthropic',name:'Claude',co:'Anthropic',def:'claude-haiku-4-5-20251001',hint:'sk-ant-…',url:'https://console.anthropic.com/settings/keys',pre:/^sk-ant-/},
@@ -6012,7 +6012,7 @@ function gemFetch(o){if(window.__nmGem)return window.__nmGem(o);
   var r,tried={};while(q.length){var m=q.shift();if(tried[m])continue;tried[m]=1;r=await fetch(B+m+':generateContent',o);if(r.ok){try{localStorage.setItem('namaa-gemini-model',m);}catch(e){}return r;}if(r.status!==404&&r.status!==400)return r;var t=await r.clone().text();var s=t.match(/use models\/(gemini-[\w.\-]+)/);if(s&&!tried[s[1]])q.unshift(s[1]);if(r.status===400&&!/model/i.test(t))return r;}return r;};
  return window.__nmGem(o);}
 var css2=document.createElement('style');css2.textContent=
-'.nma-provs{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}'+
+'.nma-provs{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}.nma-other{margin:4px 0 12px}.nma-other>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--nm-accent,#1E6B45);padding:8px 0;list-style:none}.nma-other>summary::-webkit-details-marker{display:none}.nma-other[open]>summary{margin-bottom:8px}'+
 '.nma-prov{display:flex;align-items:center;gap:10px;border:1.5px solid #e4e4e4;border-radius:16px;padding:11px 13px;cursor:pointer;background:#fff}'+
 '.nma-prov.on{border-color:var(--nm-accent,#1E6B45);background:var(--nm-accent-soft,#EAF4EC)}'+
 '.nma-prov input{width:20px;height:20px;flex:none;accent-color:var(--nm-accent,#1E6B45)}'+
@@ -6141,38 +6141,34 @@ function open(src,q){
   if(!provReady())return viewSetup(box);
   viewChat(box);}});}
 function viewConsent(box,close){
- box.innerHTML='<div class="nma-intro"><span class="nma-ic">'+SPARK+'</span><h4>«اسأل نماء» بيجاوب من بيانات حسابك وبيسجّل اللي تقوله</h4>'+
- '<p>عشان يجاوبك، نماء بيبعت لمزود الذكاء الاصطناعي اللي تختاره — Gemini أو ChatGPT أو Claude أو غيرهم — وبمفتاحك انت، <b>ملخص محسوب</b> من حسابك: صافي الثروة والدخل السلبي والديون، أسماء أصولك وقيمتها، توزيع ثروتك وخطتك، وملخص مصاريف الشهر وآخر 10 حركات، وأسامي ديونك وسلفك وأنواع ميزانيتك عشان يعرف يسجّل فين.</p>'+
- '<p>التطبيق بيحسب الأرقام هنا على جهازك، والمساعد بيصيغ الإجابة بس. ولما تقوله حاجة حصلت بيجهّزها كارت، و<b>مبيسجّلش حاجة غير لما تدوس «سجّل»</b>، ومبيمسحش أي حاجة خالص. المحادثة مش بتتحفظ بعد ما تقفلها.</p>'+
- '<p class="nma-warn">الملخص ده بيخرج من جهازك للمزود اللي اخترته عشان الإجابة تتولّد. لو مش مرتاح لده، اختار «لأ».</p></div>'+
- '<button type="button" class="nmb-btn" id="nma-ok">موافق، ابدأ</button><button type="button" class="nmb-btn sec" id="nma-no">لأ، إلغاء</button>';
- box.querySelector('#nma-no').onclick=function(){close();};
+ box.innerHTML='<div class="nma-intro"><span class="nma-ic">'+SPARK+'</span><h4>اسأل عن فلوسك، وسجّل بالكلام</h4>'+
+ '<p>عشان يجاوبك، بيتبعت ملخص من أرقامك للمساعد. ومش بيسجّل أي حاجة غير لما تدوس «سجّل».</p></div>'+
+ '<button type="button" class="nmb-btn" id="nma-ok">موافق، ابدأ</button>';
  box.querySelector('#nma-ok').onclick=function(){try{localStorage.setItem(CONK,'1');}catch(e){}track('ask_consent',{});
   close(function(){setTimeout(function(){open('consent');},60);});};}
 function viewSetup(box){
  var cur=prov();
  var rows=PROVS.map(function(p){return '<label class="nma-prov'+(p.id===cur.id?' on':'')+'"><input type="radio" name="nma-prov" value="'+p.id+'"'+(p.id===cur.id?' checked':'')+'><span class="pt"><b>'+esc(p.name)+(p.rec?' <em class="nma-rec">'+esc(p.rec)+'</em>':'')+'</b><small>'+esc(p.co)+'</small></span></label>';}).join('');
- box.innerHTML='<div class="nma-intro"><span class="nma-ic">'+SPARK+'</span><h4>اختار مزود الذكاء الاصطناعي</h4>'+
- '<p>المساعد بيشتغل بمفتاحك عند أي مزود من دول — اختار اللي عندك مفتاحه. المفتاح بيتحفظ على جهازك بس، وبيانات حسابك بتتبعت للمزود اللي اخترته عشان يولّد الإجابة.</p>'+
- '<p class="nma-warn">لاحظ: مفاتيح الـ API دي منفصلة عن اشتراك ChatGPT Plus أو Claude الشهري، وأغلب المزودين بيحاسب على الاستخدام — وGemini وOpenRouter عندهم حدود مجانية.</p></div>'+
- '<div class="nma-provs" id="nma-provs">'+rows+'</div>'+
+ box.innerHTML='<div class="nma-intro"><span class="nma-ic">'+SPARK+'</span><h4>اربط المساعد في دقيقتين</h4>'+
+ '<p>محتاج مفتاح مجاني من OpenRouter، ومن غير كارت.</p></div>'+
  '<div id="nma-pfields"></div>'+
+ '<details class="nma-other"'+(cur.id!=='openrouter'?' open':'')+'><summary>عندك مفتاح من مزود تاني؟</summary><div class="nma-provs" id="nma-provs">'+rows+'</div></details>'+
  '<span class="nmd-err" id="nma-serr" role="alert"></span>'+
  '<button type="button" class="nmb-btn" id="nma-ssave">احفظ وابدأ</button>'+
- '<button type="button" class="nmb-btn sec" id="nma-test">اختبار الاتصال</button>'+
+ '<button type="button" class="nmb-btn sec" id="nma-test" hidden>اختبار الاتصال</button>'+
  '<p class="nma-testres" id="nma-tres" role="status"></p>'+
  '<button type="button" class="nma-set" id="nma-skip" style="display:none">ابدأ على أي حال</button>'+
- '<p class="nma-note" style="text-align:center">نسخة نماء على جهازك: '+(window.NM_VERSION||'?')+'</p>';
+ '';
  var fields=box.querySelector('#nma-pfields'),er=box.querySelector('#nma-serr');
  function sel(){var r=box.querySelector('input[name="nma-prov"]:checked');var f=PROVS.filter(function(p){return r&&p.id===r.value;});return f[0]||PROVS[0];}
  function drawFields(){var p=sel();
   box.querySelectorAll('.nma-prov').forEach(function(l){var i=l.querySelector('input');l.classList.toggle('on',!!i&&i.value===p.id);});
   var k='',mo='',bs='';try{k=localStorage.getItem('nma-key-'+p.id)||(p.id==='gemini'?(localStorage.getItem('namaa-gemini-key')||''):'');mo=localStorage.getItem('nma-model-'+p.id)||'';bs=localStorage.getItem('nma-base-custom')||'';}catch(e){}
   fields.innerHTML=
-   (p.id==='openrouter'?'<div class="nma-steps"><b>تجيب المفتاح إزاي؟ (دقيقتين)</b><ol>'+'<li>افتح <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> وسجّل دخول بجوجل. ببلاش ومن غير كارت.</li>'+'<li>دوس <b dir="ltr">Create API Key</b>، اكتب أي اسم زي «نماء»، وسيب باقي الخانات زي ما هي.</li>'+'<li>انسخ المفتاح اللي بيبدأ بـ <code dir="ltr">sk-or-</code> والصقه تحت. بيظهر مرة واحدة بس، فانسخه علطول.</li>'+'<li>سيب خانة الموديل فاضية، ونماء هيختار موديل مجاني لوحده.</li></ol>'+'<small>الموديلات المجانية ليها حد يومي لعدد الأسئلة، وكفاية للاستخدام العادي.</small></div>':'')+
+   (p.id==='openrouter'?'<div class="nma-steps"><b>تجيب المفتاح إزاي؟</b><ol>'+'<li>افتح <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> وسجّل دخول بجوجل.</li>'+'<li>دوس <b dir="ltr">Create API Key</b>، اكتب أي اسم زي «نماء»، وسيب باقي الخانات زي ما هي.</li>'+'<li>انسخ المفتاح اللي بيبدأ بـ <code dir="ltr">sk-or-</code> والصقه تحت. بيظهر مرة واحدة بس، فانسخه علطول.</li>'+'</ol></div>':'')+
    (p.id==='custom'?'<label class="nmd-f"><span class="nmb-fl">رابط الخادم (Base URL)</span><input class="nmd-in" id="nma-base" type="url" autocomplete="off" dir="ltr" placeholder="https://api.groq.com/openai/v1" value="'+esc(bs)+'"></label>':'')+
    '<label class="nmd-f"><span class="nmb-fl">مفتاح '+esc(p.name)+'</span><input class="nmd-in" id="nma-key" type="password" autocomplete="off" dir="ltr" placeholder="'+esc(p.hint)+'" value="'+esc(k)+'"></label>'+
-   '<label class="nmd-f"><span class="nmb-fl">الموديل (اختياري)</span><input class="nmd-in" id="nma-model" type="text" autocomplete="off" dir="ltr" placeholder="'+(p.id==='openrouter'?'سيبها فاضية، بيختار مجاني لوحده':p.def?esc(p.def):'بيتختار تلقائيًا')+'" value="'+esc(mo)+'"></label>'+
+   (p.id==='openrouter'?'<input type="hidden" id="nma-model" value="'+esc(mo)+'">':'<label class="nmd-f"><span class="nmb-fl">الموديل (اختياري)</span><input class="nmd-in" id="nma-model" type="text" autocomplete="off" dir="ltr" placeholder="'+(p.id==='openrouter'?'سيبها فاضية، بيختار مجاني لوحده':p.def?esc(p.def):'بيتختار تلقائيًا')+'" value="'+esc(mo)+'"></label>')+
    (p.id==='openrouter'?'':p.url?'<p class="nma-note">معندكش مفتاح؟ هاته من <a href="'+p.url+'" target="_blank" rel="noopener">صفحة مفاتيح '+esc(p.co)+'</a>.</p>':'<p class="nma-note">الخادم لازم يكون متوافق مع OpenAI API (بيستقبل طلبات على /chat/completions).</p>');}
  box.querySelectorAll('input[name="nma-prov"]').forEach(function(r){r.onchange=drawFields;});
  drawFields();
