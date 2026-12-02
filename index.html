@@ -4076,9 +4076,10 @@ var N=[
 var BY={};N.forEach(function(x){BY[x.id]=x;});
 /* ترتيب ثابت مخلوط عشان النعم من نفس التصنيف ما تجيش ورا بعض، وما فيش تكرار قبل ما الدورة تخلص */
 var ORDER=(function(){var a=N.map(function(x,i){return i;}),s=7;for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;})();
-function forDay(k){var n=dnum(k),i=((n%ORDER.length)+ORDER.length)%ORDER.length;return N[ORDER[i]];}
+function startKey(){var n=ld(NK,{})||{};if(!n.start){n.start=today();sv(NK,n);}return n.start;}
+function forDay(k){var d=dnum(k)-dnum(startKey()),L=N.length,i=((d%L)+L)%L;return N[i];}
 var NK='nm-nimah';var DG=null;
-function nLoad(){var n=ld(NK,{});n.thx=n.thx||{};n.notes=n.notes||{};n.fav=n.fav||[];n.hist=n.hist||{};if(!n.notif)n.notif={on:false,h:9,m:0};
+function nLoad(){var n=ld(NK,{});if(!n.start){n.start=today();sv(NK,n);}n.thx=n.thx||{};n.notes=n.notes||{};n.fav=n.fav||[];n.hist=n.hist||{};if(!n.notif)n.notif={on:false,h:9,m:0};
  if(n.j&&n.j.length){n.j.forEach(function(e){n.notes[e.d]=(n.notes[e.d]?n.notes[e.d]+'\n':'')+e.x;});delete n.j;}return n;}
 function seen(n){var k=today();if(!n.hist[k]){n.hist[k]=forDay(k).id;sv(NK,n);}return n;}
 function streak(n){var c=0,d=new Date();for(var i=0;i<400;i++){var k=key(d);if(n.thx[k])c++;else if(i>0)break;d.setDate(d.getDate()-1);}return c;}
@@ -4094,12 +4095,12 @@ var STAR='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><pa
 var SHARE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 
 /* ---------- كارت الرئيسية ---------- */
-function cardRender(host){var n=seen(nLoad()),k=today(),x=forDay(k),done=!!n.thx[k];
+function cardRender(host){var n=seen(nLoad()),k=today(),x=(n.hist[k]&&BY[n.hist[k]])||forDay(k),done=!!n.thx[k];
  host.innerHTML='<button type="button" class="nmh-home'+(done?' done':'')+'" id="nmh-o"><span class="ic" aria-hidden="true">'+(done?'✓':'🌿')+'</span><span class="t"><small>نعمة اليوم'+(done?' · قلت الحمد لله':'')+'</small><b>'+esc(x.t)+'</b>'+(done?'':'<span class="p">'+esc(x.d)+'</span>')+'</span><span class="ch" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></button>';
  host.querySelector('#nmh-o').onclick=function(){go('nimah');};}
 
 /* ---------- صفحة نعمة اليوم ---------- */
-function pageRender(host,view){view=view||host.__v||{};host.__v=view;var n=seen(nLoad()),k=view.day||today(),isToday=k===today(),x=view.surprise?BY[view.surprise]:forDay(k),done=!!n.thx[k],fav=n.fav.indexOf(x.id)>=0,nat=hasNative();
+function pageRender(host,view){view=view||host.__v||{};host.__v=view;var n=seen(nLoad()),k=view.day||today(),isToday=k===today(),x=view.surprise?BY[view.surprise]:((n.hist[k]&&BY[n.hist[k]])||forDay(k)),done=!!n.thx[k],fav=n.fav.indexOf(x.id)>=0,nat=hasNative();
  var h='<div class="nmb">';
  if(!isToday||view.surprise)h+='<button type="button" class="nmh-backday" id="nmh-bt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-inline-end:4px"><path d="m9 18 6-6-6-6"/></svg>رجوع لنعمة النهارده</button>';
  h+='<section class="nmh-card" aria-labelledby="nmh-t"><div class="nmh-top"><span class="nmh-k">'+(view.surprise?'نعمة تانية':isToday?'نعمة اليوم · '+fmtDay(k):fmtDay(k))+'</span><span class="nmh-cat">'+esc(CAT[x.c]||'')+'</span></div><h2 id="nmh-t">'+esc(x.t)+'</h2>';
@@ -4114,7 +4115,7 @@ function pageRender(host,view){view=view||host.__v||{};host.__v=view;var n=seen(
   h+='<div class="nmb-rows" style="margin:0 0 14px"><div><small>أيام ورا بعض</small><b>'+st+'</b></div><div><small>أيام قلت فيها الحمد لله</small><b>'+tot+'</b></div></div>';
   // days
   var days=Object.keys(n.hist).filter(function(d){return d!==today();}).sort().reverse().slice(0,30);
-  h+='<section class="nmb-card" aria-labelledby="nmh-hh"><div class="nmb-h"><h3 id="nmh-hh">الأيام اللي فاتت</h3></div>'+(days.length?days.map(function(d,ix){var y=forDay(d);return '<button type="button" class="nmh-row" data-day="'+d+'"'+(ix>=7?' data-more="1" style="display:none"':'')+'><span class="m" aria-hidden="true">'+(n.thx[d]?'✓':'·')+'</span><span class="t"><b>'+esc(y.t)+'</b><small>'+fmtDay(d)+(n.notes[d]?' · فيه ملاحظة':'')+'</small></span></button>';}).join('')+(days.length>7?'<button type="button" class="nmb-btn sec nmh-more" id="nmh-mr">عرض المزيد (باقي '+(days.length-7)+')</button>':''):'<div class="nmb-empty">هتلاقي هنا كل نعمة عدّت عليك، وتقدر ترجعلها.</div>')+'</section>';
+  h+='<section class="nmb-card" aria-labelledby="nmh-hh"><div class="nmb-h"><h3 id="nmh-hh">الأيام اللي فاتت</h3></div>'+(days.length?days.map(function(d,ix){var y=(n.hist[d]&&BY[n.hist[d]])||forDay(d);return '<button type="button" class="nmh-row" data-day="'+d+'"'+(ix>=7?' data-more="1" style="display:none"':'')+'><span class="m" aria-hidden="true">'+(n.thx[d]?'✓':'·')+'</span><span class="t"><b>'+esc(y.t)+'</b><small>'+fmtDay(d)+(n.notes[d]?' · فيه ملاحظة':'')+'</small></span></button>';}).join('')+(days.length>7?'<button type="button" class="nmb-btn sec nmh-more" id="nmh-mr">عرض المزيد (باقي '+(days.length-7)+')</button>':''):'<div class="nmb-empty">هتلاقي هنا كل نعمة عدّت عليك، وتقدر ترجعلها.</div>')+'</section>';
   // favorites
   h+='<section class="nmb-card" aria-labelledby="nmh-fh"><div class="nmb-h"><h3 id="nmh-fh">المفضلة</h3></div>'+(n.fav.length?n.fav.map(function(id){var y=BY[id];if(!y)return '';return '<button type="button" class="nmh-row" data-sur="'+id+'"><span class="m" aria-hidden="true">★</span><span class="t"><b>'+esc(y.t)+'</b><small>'+esc(CAT[y.c]||'')+'</small></span></button>';}).join(''):'<div class="nmb-empty">دوس على ★ في أي نعمة عشان تلاقيها هنا.</div>')+'</section>';
   // notification
@@ -5837,7 +5838,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=401;window.NM_VERSION='37.31';
+window.NM_BUILD=402;window.NM_VERSION='37.32';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
