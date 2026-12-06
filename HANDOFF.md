@@ -210,3 +210,4 @@
 - 37.53: كتالوج الكريبتو في NAMAA_CURPICK بقى 22 عملة (ضفنا DOGE, ADA, TRX, TON, LTC, BCH, DOT, AVAX, LINK, XLM, ZEC, XMR, SHIB, DAI, ATOM).
 
 - 37.54 (424): سعر شراء الكريبتو بالدولار. `window.NmCx(code)` بيرجع true لأكواد مجموعة crypto في NamaaCurPick.catalog؛ التكلفة بتتحول بـ USD والمحرر بيكتب «اشتريته بكام (بالدولار)».
+- 37.55 (425): لوجو العملات. `window.NmCurLogo(code)` بيرجع روابط: كريبتو TradingView crypto/XTVC<code> ثم spothq، دهب وفضة metal/gold|silver، عملات country/<CC> ثم flagcdn. avatarOf بيستخدمها للكريبتو والمعادن دايمًا، وللعملات لما التاج كاش أو بنوك أو مفيش تاج. ونفس الصورة فوق الإيموجي في NamaaCurPick.
