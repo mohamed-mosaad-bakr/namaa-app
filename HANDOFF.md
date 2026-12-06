@@ -207,3 +207,4 @@
 - السهم الأجنبي بيتحفظ `stockSymbol` = الرمز الكامل (`TADAWUL:2222`، `NASDAQ:AAPL`) و`currency` = SAR/AED/USD؛ لو العملة مش في المحفظة بتتضاف مفعّلة (`ensureCur`) وبيتشغّل `window.__nmRates`. خانة السعر بتكتب العملة.
 - `NamaaNet.egx` بقى بيقسّم الرموز حسب البورصة (`MKT`) ويسأل كل سوق في TradingView؛ الرمز من غير بورصة = EGX. الأسعار واللوجو والاسم بعد الشراء شغالين بنفس الدالة. FMP لوجو: `.CA` لمصر بس.
 - فاحص الحلال لسه مصري بس.
+- 37.53: كتالوج الكريبتو في NAMAA_CURPICK بقى 22 عملة (ضفنا DOGE, ADA, TRX, TON, LTC, BCH, DOT, AVAX, LINK, XLM, ZEC, XMR, SHIB, DAI, ATOM).
