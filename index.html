@@ -1669,7 +1669,7 @@ const renderHome=()=>{if(homeSub==='earners')return renderEarners();
   React.createElement("div",{className:"nm-span",id:"nm-nimah-card",key:"nmhc"}),
   React.createElement("div",{className:"nm-span",style:{...card,padding:isMobile?'22px 20px 18px':'28px'}},
    React.createElement("div",{style:{fontSize:'13px',color:'#6a6a6a',fontWeight:500}},"صافي ثروتك"),
-   (()=>{let dt=0;try{dt=window.NamaaBudget?window.NamaaBudget.debts():0;}catch(e){}return React.createElement(React.Fragment,null,React.createElement("div",{className:"nm-num-hero",style:{fontSize:isMobile?'36px':'44px',fontWeight:800,letterSpacing:'-0.5px',color:(netWorth-dt)<0?'#B42318':'var(--nm-num,#222)',margin:'4px 0 18px',lineHeight:1.15,fontVariantNumeric:'tabular-nums'}},egp(netWorth-dt)),dt>0&&React.createElement("div",{className:"nm-nw-debt"},"أصولك ",egp(netWorth)," ناقص ديون ",egp(dt)),(()=>{const sp=wSplit(dt);if(!sp)return null;const R={display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:'10px',fontSize:'14px',color:'#3f3f3f',lineHeight:1.5},B={fontWeight:700,fontVariantNumeric:'tabular-nums'};
+   (()=>{let dt=0;try{dt=window.NamaaBudget?window.NamaaBudget.debts():0;}catch(e){}return React.createElement(React.Fragment,null,React.createElement("div",{className:"nm-num-hero",style:{fontSize:isMobile?'36px':'44px',fontWeight:800,letterSpacing:'-0.5px',color:(netWorth-dt)<0?'#B42318':'var(--nm-num,#222)',margin:'4px 0 18px',lineHeight:1.15,fontVariantNumeric:'tabular-nums'}},egp(netWorth-dt)),React.createElement("div",{id:"nm-nwc",key:"nmnwc","data-v":Math.round(netWorth-dt)}),dt>0&&React.createElement("div",{className:"nm-nw-debt"},"أصولك ",egp(netWorth)," ناقص ديون ",egp(dt)),(()=>{const sp=wSplit(dt);if(!sp)return null;const R={display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:'10px',fontSize:'14px',color:'#3f3f3f',lineHeight:1.5},B={fontWeight:700,fontVariantNumeric:'tabular-nums'};
      return React.createElement("div",{className:"nm-nw-split",style:{margin:'-6px 0 16px',padding:'10px 12px',borderRadius:'12px',background:'#f7f7f7',display:'flex',flexDirection:'column',gap:'4px'}},
       React.createElement("div",{style:R},React.createElement("span",null,"فلوسك ",React.createElement("small",{style:{color:'#6a6a6a',fontSize:'13px'}},"(بسعر السوق)")),React.createElement("span",{style:{...B,color:'#222'}},egp(sp.mine))),
       React.createElement("div",{style:R},React.createElement("span",null,"زيادة على الورق ",React.createElement("small",{style:{color:'#6a6a6a',fontSize:'13px'}},"(تقييم)")),React.createElement("span",{style:{...B,color:sp.gain<0?'#B42318':'#007A04'},dir:"ltr"},sp.gain>0?'+':'',egp(sp.gain))),
@@ -5885,7 +5885,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=429;window.NM_VERSION='37.59';
+window.NM_BUILD=430;window.NM_VERSION='37.60';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
@@ -6530,6 +6530,48 @@ var sch=0;function boot(){new MutationObserver(function(){if(busy||sch)return;sc
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 var tcss=document.createElement('style');tcss.textContent='button.nm-adv-sum{width:100%;background:none;border:none;font:inherit;color:inherit;text-align:start;-webkit-appearance:none;appearance:none}.nm-tools .nm-adv-list{border-top:none}.nm-tools>*:not(.nm-adv):not(.nm-lab-note){display:none!important}';document.head.appendChild(tcss);
 window.NamaaSetNav={open:open,close:function(){if(pg)history.back();}};
+})();
+</script>
+<script>/* NAMAA_NWCHART v1 — رسم صافي الثروة في الرئيسية (شهر / 6 شهور / سنة).
+   النقط اليومية في nm-nwd (من النهارده، لحد 400 يوم)، والشهرية من nm-hist.snap (a - d). القيم بالجنيه، وبتتعرض بعملة العرض (__nmDC). GA4: networth_chart_range{range} */
+(function(){
+var DK='nm-nwd',st={r:null},last='';
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function p2(n){return (n<10?'0':'')+n;}
+function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function mk(y,m){return y+'-'+p2(m);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function DC(v){try{return window.__nmDC?window.__nmDC(v):v;}catch(e){return v;}}
+function CU(){try{return window.__nmCU?window.__nmCU():'ج.م';}catch(e){return 'ج.م';}}
+function f0(v){return Math.round(Math.abs(v)).toLocaleString('en-US');}
+function rec(v){var o=ld(DK,{}),d=o.d||{},k=dk(new Date());if(d[k]===v)return;d[k]=v;var ks=Object.keys(d).sort();while(ks.length>400)delete d[ks.shift()];o.d=d;sv(DK,o);}
+function series(r,now){var t=new Date();
+ if(r==='1m'){var d=(ld(DK,{}).d)||{},c=new Date(t.getTime()-31*864e5),ck=dk(c);return Object.keys(d).sort().filter(function(k){return k>=ck;}).map(function(k){return {k:k,v:d[k]};});}
+ var n=r==='6m'?6:12,sn=(ld('nm-hist',{}).snap)||{},cm=new Date(t.getFullYear(),t.getMonth()-n,1),ck2=mk(cm.getFullYear(),cm.getMonth()+1),cur=mk(t.getFullYear(),t.getMonth()+1);
+ var pts=Object.keys(sn).sort().filter(function(k){return k>=ck2&&k<cur&&sn[k]&&sn[k].a>0;}).map(function(k){return {k:k,v:Math.round(sn[k].a-(sn[k].d||0))};});
+ pts.push({k:cur,v:now});return pts;}
+function avail(now){var o={};['1m','6m','1y'].forEach(function(r){o[r]=series(r,now).length>=2;});
+ if(o['1y']&&o['6m']&&series('1y',now).length===series('6m',now).length)o['1y']=false;return o;}
+var LB={'1m':'شهر','6m':'6 شهور','1y':'سنة'},PER={'1m':'آخر شهر','6m':'آخر 6 شهور','1y':'آخر سنة'};
+function draw(fig,pts){var W=fig.clientWidth||300,H=fig.clientHeight||96,px=6,py=8;var vs=pts.map(function(p){return DC(p.v);}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);if(mx-mn<1){mn-=1;mx+=1;}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+ var X=function(i){return px+(W-2*px)*(pts.length===1?1:i/(pts.length-1));},Y=function(v){return py+(H-2*py)*(1-(v-mn)/(mx-mn));};
+ var line=vs.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);}).join(' '),area=line+' L'+X(vs.length-1).toFixed(1)+' '+H+' L'+X(0).toFixed(1)+' '+H+' Z',lx=X(vs.length-1),ly=Y(vs[vs.length-1]);
+ fig.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="صافي ثروتك '+esc(PER[st.r])+'"><defs><linearGradient id="nwc-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--nm-accent);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--nm-accent);stop-opacity:0"/></linearGradient></defs><path d="'+area+'" fill="url(#nwc-g)"/><path class="nwc-ln" d="'+line+'" fill="none" stroke="var(--nm-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.5" fill="var(--nm-accent)" stroke="var(--nm-card,#fff)" stroke-width="2.5"/></svg>';}
+function render(host){var now=+host.getAttribute('data-v');if(!(isFinite(now)))return;if(now>0)rec(now);
+ var av=avail(now),rs=['1m','6m','1y'].filter(function(r){return av[r];});
+ var sig=now+'|'+rs.join(',')+'|'+st.r+'|'+CU()+'|'+(host.clientWidth||0);if(sig===last&&host.firstChild)return;last=sig;
+ if(!rs.length){host.innerHTML='<p class="nwc-wait">رسم ثروتك هيظهر بعد كام يوم، نماء بيسجّلها كل يوم بتفتحه.</p>';return;}
+ if(rs.indexOf(st.r)<0)st.r=rs[0];
+ var pts=series(st.r,now),a=pts[0].v,b=pts[pts.length-1].v,d=b-a,pc=a>0?d/a*100:0,up=d>=0;
+ host.innerHTML='<div class="nwc-ch '+(up?'up':'dn')+'"><span aria-hidden="true">'+(up?'↑':'↓')+'</span> <bdi dir="ltr">'+f0(DC(d))+'</bdi> '+esc(CU())+' <bdi dir="ltr">('+(up?'+':'−')+Math.abs(pc).toFixed(1)+'%)</bdi> <span class="nwc-per">'+PER[st.r]+'</span></div><div class="nwc-fig"></div>'+(rs.length>1?'<div class="nwc-seg" role="tablist" aria-label="الفترة">'+rs.map(function(r){var on=r===st.r;return '<button type="button" role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-r="'+r+'">'+LB[r]+'</button>';}).join('')+'</div>':'');
+ draw(host.querySelector('.nwc-fig'),pts);
+ host.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){st.r=b.getAttribute('data-r');last='';try{window.NamaaTrack&&NamaaTrack('networth_chart_range',{range:st.r});}catch(e){}render(host);};});}
+var css=document.createElement('style');css.textContent='#nm-nwc{margin:-6px 0 16px}#nm-nwc:empty{display:none}.nwc-ch{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:10px}.nwc-ch.up{color:#007A04}.nwc-ch.dn{color:#B42318}.nm-dark .nwc-ch.up{color:#4ADE80}.nm-dark .nwc-ch.dn{color:#F87171}.nwc-per{color:#6a6a6a;font-weight:500}.nm-dark .nwc-per{color:rgba(255,255,255,.65)}.nwc-fig{height:96px;position:relative}.nwc-fig svg{position:absolute;inset:0;display:block}.nwc-seg{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.18)}.nwc-seg button{flex:1;min-height:36px;border:0;border-radius:999px;background:transparent;color:inherit;opacity:.7;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.nwc-seg button.on{opacity:1;background:var(--nm-accent-soft);color:var(--nm-accent);font-weight:700}.nwc-wait{margin:0;font-size:13px;color:#6a6a6a}.nm-dark .nwc-wait{color:rgba(255,255,255,.65)}@media (prefers-reduced-motion:no-preference){.nwc-ln{stroke-dasharray:2000;stroke-dashoffset:2000;animation:nwcDraw .7s ease-out forwards}}@keyframes nwcDraw{to{stroke-dashoffset:0}}';document.head.appendChild(css);
+var tm=null;function tick(){var h=document.getElementById('nm-nwc');if(h)render(h);}
+new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(tick,120);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-v','class']});
+window.addEventListener('resize',function(){last='';clearTimeout(tm);tm=setTimeout(tick,150);});
+setTimeout(tick,300);
 })();
 </script>
 </body>
