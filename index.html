@@ -1459,7 +1459,7 @@ const renderHeatmap=()=>{const P2=projection;if(!P2||!P2.length)return null;
     React.createElement("tr",{className:"nm-heat-tot"},React.createElement("th",null,"السنة"),years.map(y=>React.createElement("td",{key:y},kf(yTot(y)))))))),
   React.createElement("div",{className:"nm-heat-legend"},React.createElement("span",null,"أقل"),React.createElement("div",{className:"nm-heat-bar"}),React.createElement("span",null,"أكتر")),React.createElement("div",{className:"nm-field-hint",style:{textAlign:'center',marginTop:'8px'}},"دوس على أي شهر عشان تشوف الدخل جاي منين"));};
 const renderAssetEditor=()=>{if(editAssetId==null)return null;const ea=assets.find(a=>a.id===editAssetId);if(!ea)return null;
- const id=ea.id;const P=p=>patchAsset(id,p);const parent=ea.parentId!=null?assets.find(a=>a.id===ea.parentId):null;const kids=ea.hasSubAssets?assets.filter(a=>a.parentId===id):[];
+ const id=ea.id;const P=p=>patchAsset(id,p);window.__nmPatchAsset=patchAsset;window.__nmAssetsNow=assets;const parent=ea.parentId!=null?assets.find(a=>a.id===ea.parentId):null;const kids=ea.hasSubAssets?assets.filter(a=>a.parentId===id):[];
  const miss=missingOf(ea);const enabledCur=currencies.filter(c=>c.enabled||c.code===ea.currency);
  const curSelect=(field,val)=>{const v=val||'EGP';const cc=enabledCur.find(c=>c.code===v)||{code:v,flag:''};const lbl=(cc.type==='gold'||cc.type==='silver')?String(cc.name||v).replace(/^ذهب\s*/,'دهب ').replace(/\s*قيراط$/,''):cc.code;return React.createElement("span",{className:"nm-curbox"},React.createElement("span",{className:"nm-curbox-l","aria-hidden":true},(cc.flag?cc.flag+' ':'')+lbl,React.createElement("svg",{viewBox:"0 0 24 24",width:14,height:14,fill:"none",stroke:"currentColor",strokeWidth:2.4,strokeLinecap:"round",strokeLinejoin:"round"},React.createElement("path",{d:"m6 9 6 6 6-6"}))),React.createElement("select",{className:"nm-cur-select",value:v,onChange:e=>P({[field]:e.target.value}),"aria-label":"العملة: "+lbl},enabledCur.map(c=>React.createElement("option",{key:c.code,value:c.code},(c.flag||'')+' '+((c.type==='gold'||c.type==='silver')?c.name:c.code)))));};
  const numField=(label,f,o={})=>{const v=Number(ea[f])||0;const req=o.required&&!(v>0);return React.createElement("label",{className:"nm-field"+(o.half?" half":"")},React.createElement("span",{className:"nm-field-label"},label,req&&React.createElement("em",null," · مطلوب")),React.createElement("span",{className:"nm-input-wrap"+(req&&editTried?" err":"")},React.createElement("input",{key:id+'-'+f,className:"nm-input",type:"text",inputMode:"decimal",dir:"ltr",defaultValue:v?String(v):'',placeholder:o.ph||'0',onChange:e=>{const n=parseNum(e.target.value);const p={[f]:n};if(o.onSet)Object.assign(p,o.onSet(n));P(p);}}),o.suffix?React.createElement("span",{className:"nm-suffix"},o.suffix):null),o.hint&&React.createElement("span",{className:"nm-field-hint"},o.hint));};
@@ -1555,13 +1555,14 @@ const renderAssetEditor=()=>{if(editAssetId==null)return null;const ea=assets.fi
   if(f.k==='hasContribution')return numField('المبلغ الشهري','monthlyContribution',{required:1,suffix:curSelect('contribCurrency',ea.contribCurrency||'EGP'),hint:ea.hasSubAssets?'بتتجمع ككاش جوّه المجموعة في التوقعات':null});
   if(f.k==='hasInstallments'){const full=Number(ea.fullAssetValue)||0;const paid=Number(ea.value)||0;const pct=full>0?Math.min(100,paid/full*100):0;return React.createElement(React.Fragment,null,numField('القيمة الكاملة للأصل','fullAssetValue',{required:1,suffix:cur}),
     full>0&&React.createElement("div",{className:"nm-inst"},React.createElement("div",{className:"nm-inst-bar"},React.createElement("div",{style:{width:pct+'%'}})),React.createElement("div",{className:"nm-inst-row"},React.createElement("span",null,"مدفوع "+n2(paid)+" ("+Math.round(pct)+"%)"),React.createElement("span",null,"متبقي "+n2(Math.max(0,full-paid))))),
-    React.createElement("div",{className:"nm-field-hint",style:{marginTop:'8px'}},"«القيمة» فوق = اللي دفعته لحد دلوقتي، وهي اللي بتتحسب في ثروتك."));}
+    React.createElement("div",{className:"nm-field-hint",style:{marginTop:'8px'}},"«القيمة» فوق = اللي دفعته لحد دلوقتي، وهي اللي بتتحسب في ثروتك."),
+    React.createElement("div",{id:"nm-inst-x",key:"instx","data-id":id,"data-sig":id+'|'+(Number(ea.value)||0)+'|'+full+'|'+JSON.stringify(ea.installmentsList||[])}));}
   if(f.k==='useShares')return React.createElement(React.Fragment,null,React.createElement("div",{className:"nm-row2"},
     numField(ea.isStock?'عدد الأسهم':'عدد الوحدات','shareCount',{required:1,onSet:n=>({value:n*(Number(ea.pricePerShare)||0)})}),
     numField(ea.isStock?'سعر السهم الحالي':'سعر الوحدة','pricePerShare',{required:1,suffix:cur,onSet:n=>({value:n*(Number(ea.shareCount)||0)})})),
     ea.isStock&&numField('متوسط سعر الشراء','avgBuyPrice',{suffix:cur,hint:Number(ea.avgBuyPrice)>0&&Number(ea.shareCount)>0?('التكلفة '+n2(Number(ea.avgBuyPrice)*Number(ea.shareCount))+' '+cur):null}));
   return null;};
- const valueBlock=ea.hasSubAssets?React.createElement("div",{className:"nm-ed-value"},React.createElement("div",{className:"nm-field-label"},"القيمة الإجمالية"),React.createElement("div",{className:"nm-ed-big"},fmt(valEGP(ea)),React.createElement("span",{className:"nm-cur-u"},CU())),React.createElement("div",{className:"nm-field-hint"},"مجموع "+kids.length+" أصول فرعية · بتتحسب لوحدها"))
+ const valueBlock=ea.hasSubAssets?React.createElement("div",{className:"nm-ed-value"},React.createElement("div",{className:"nm-field-label"},"القيمة الإجمالية"),React.createElement("div",{className:"nm-ed-big"},fmt(valEGP(ea)),React.createElement("span",{className:"nm-cur-u"},CU())),React.createElement("div",{className:"nm-field-hint"},"مجموع "+kids.length+" أصول فرعية · بتتحسب لوحدها"),React.createElement("div",{id:"nm-inst-p",key:"instp","data-id":id,"data-sig":id+'|'+kids.map(k=>k.id+':'+(k.hasInstallments?1:0)+':'+(k.installmentsList||[]).length+':'+(Number(k.value)||0)).join(',')}))
   :ea.useShares&&Number(ea.shareCount)>0?React.createElement("div",{className:"nm-ed-value"},React.createElement("div",{className:"nm-field-label"},"القيمة الحالية"),React.createElement("div",{className:"nm-ed-big"},n2(leafVal(ea)),React.createElement("span",{className:"nm-cur-u"},cur)),React.createElement("div",{className:"nm-field-hint"},"العدد × السعر · عدّلهم من «بعدد أسهم أو وحدات»"))
   :numField(ea.hasInstallments?'المدفوع لحد دلوقتي':'القيمة الحالية','value',{suffix:curSelect('currency',ea.currency),onSet:n=>ea.hasInstallments?{totalInstallments:n}:{}});
  const egpHint=!ea.hasSubAssets&&ea.currency!=='EGP'?React.createElement("div",{className:"nm-field-hint",style:{marginTop:'6px'}},"≈ "+fmt(valEGP(ea))+" "+CU()+" بسعر اليوم"):null;
@@ -5885,7 +5886,7 @@ var css=document.createElement('style');css.textContent='.nmx-scrim{position:fix
 })();
 </script>
 <script>
-window.NM_BUILD=432;window.NM_VERSION='37.62';
+window.NM_BUILD=433;window.NM_VERSION='37.63';
 (function(){try{var seen=+localStorage.getItem('nm-build-seen')||0;var rem=false;try{rem=!!(window.NamaaAndroid&&NamaaAndroid.isRemote&&NamaaAndroid.isRemote());}catch(e){}if((seen&&window.NM_BUILD>seen)||(!seen&&rem)){window.addEventListener('load',function(){function whenSeen(f){if(document.visibilityState!=='hidden')return f();document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);f();}});}whenSeen(function(){setTimeout(function(){var t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ نماء اتحدّث لنسخة '+window.NM_VERSION+' وبياناتك زي ما هي';t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3000;background:#0A7B24;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t);try{localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}setTimeout(function(){t.remove();},4500);},900);});});return;}localStorage.setItem('nm-build-seen',String(window.NM_BUILD));}catch(e){}})();
 (function(){/* NM_RESUME: come back to the same tab / page / scroll after an in-place update */var r=null;try{r=JSON.parse(localStorage.getItem('nm-resume')||'null');localStorage.removeItem('nm-resume');}catch(e){}
  if(!r||Date.now()-r.at>10*60*1000)return;var tries=0;(function go(){if(!window.__nmTab||!document.querySelector('.nm-tabbar')){if(tries++<60)setTimeout(go,100);return;}
@@ -6572,6 +6573,156 @@ var tm=null;function tick(){var h=document.getElementById('nm-nwc');if(h)render(
 new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;tick();},150);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-v','class']});
 window.addEventListener('resize',function(){last='';setTimeout(tick,150);});
 setTimeout(tick,300);
+})();
+</script>
+<script>
+/* NAMAA_INST v1 — جدول الأقساط في محرر الأصل + «هكون دفعت كام لحد…» + تصدير واستيراد أقساط أصل رئيسي (زي فريدة).
+   البيانات: a.installmentsList = [{dueDate:'YYYY-MM-DD', amount, paid}] (نفس الحقل اللي تقويم الفلوس بيقراه).
+   «القيمة» = اللي اتدفع لحد دلوقتي؛ «سجّل قسط اتدفع» بيزوّدها بمبلغ القسط بموافقتك ومع تراجع.
+   React بيحط #nm-inst-x (أصل بالتقسيط) و #nm-inst-p (أصل رئيسي فيه وحدات بالتقسيط)، والموديول ده بيرسم جواهم.
+   GA4: inst_schedule_save{n,freq} inst_forecast_view{scope} inst_paid_mark asset_export{n} inst_import{units,rows} */
+(function(){
+var KEY='portfolioData';
+function T(n,p){try{window.NamaaTrack&&NamaaTrack(n,p||{});}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function data(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function assets(){var a=window.__nmAssetsNow;if(Array.isArray(a))return a;var d=data();return d&&d.assets||[];}
+function byId(id){id=+id;return assets().find(function(a){return +a.id===id;});}
+function patch(id,p){if(typeof window.__nmPatchAsset==='function'){window.__nmPatchAsset(+id,p);return;}var d=data();if(!d)return;var a=d.assets.find(function(x){return +x.id===+id;});if(!a)return;Object.assign(a,p);localStorage.setItem(KEY,JSON.stringify(d));try{window.__nmApply&&window.__nmApply(d);}catch(e){}}
+function snack(m,o){try{window.NamaaSnack&&NamaaSnack(m,o||{kind:'ok'});}catch(e){}}
+function f0(v){return Math.round(Number(v)||0).toLocaleString('en-US');}
+function p2(n){return (n<10?'0':'')+n;}
+function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function mLbl(k){k=String(k||'');return MN[+k.slice(5,7)-1]+' '+k.slice(0,4);}
+function dLbl(k){k=String(k||'');return (+k.slice(8,10))+' '+mLbl(k);}
+function addM(k,n){var y=+k.slice(0,4),m=+k.slice(5,7)-1+n,d=+k.slice(8,10);y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(y,m+1,0).getDate();return y+'-'+p2(m+1)+'-'+p2(Math.min(d,last));}
+function curOf(a){var c=String(a.currency||'EGP');return c==='EGP'?'ج.م':c;}
+function rateOf(code){if(!code||code==='EGP')return 1;var d=data(),cs=(d&&d.currencies)||[];var c=cs.find(function(x){return x.code===code;});return c&&Number(c.rate)>0?Number(c.rate):1;}
+function list(a){return (Array.isArray(a.installmentsList)?a.installmentsList:[]).filter(function(i){return i&&i.dueDate&&Number(i.amount)>0;}).slice().sort(function(x,y){return x.dueDate<y.dueDate?-1:x.dueDate>y.dueDate?1:0;});}
+function unpaid(a){return list(a).filter(function(i){return !i.paid;});}
+function pl(n,one,few){return n===1?one:(n>=3&&n<=10?few:one);}
+var FQ={1:'كل شهر',3:'كل 3 شهور',6:'كل 6 شهور',12:'كل سنة'};
+function guessFreq(L){if(L.length<2)return 1;var a=L[0].dueDate,b=L[1].dueDate;var g=(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));return FQ[g]?g:1;}
+function gen(amt,fq,first,n){var o=[];for(var i=0;i<n;i++)o.push({dueDate:addM(first,i*fq),amount:amt,paid:false});return o;}
+/* اللي هيكون اتدفع لحد تاريخ: المدفوع دلوقتي + الأقساط اللي ميعادها قبل التاريخ أو فيه */
+function upTo(a,date){var paid=Number(a.value)||0,add=0,n=0;unpaid(a).forEach(function(i){if(i.dueDate<=date){add+=Number(i.amount);n++;}});var full=Number(a.fullAssetValue)||0;var tot=paid+add;return {paid:paid,add:add,n:n,tot:tot,left:full>0?Math.max(0,full-tot):null,full:full,sched:unpaid(a).length>0};}
+
+/* ---------- CSS ---------- */
+var css=document.createElement('style');css.textContent='.nmq{margin-top:12px;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)}.nmq p{margin:0 0 10px;font-size:14px;line-height:1.6}.nmq-row{display:flex;flex-wrap:wrap;gap:8px}.nmq-b{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.nmq-b.pri{background:var(--nm-accent);border-color:var(--nm-accent);color:#fff}.nmq-warn{font-size:13px;color:#B42318}.nm-dark .nmq-warn{color:#F87171}.nmq-f{display:block;margin-bottom:12px}.nmq-l{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.nmq-in{width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit;font:inherit;font-size:16px;padding:0 12px;box-sizing:border-box}.nmq-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.nmq-sum{font-size:14px;line-height:1.7;margin:4px 0 12px}.nmq-big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.nmq-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.nmq-t th,.nmq-t td{padding:8px 4px;border-bottom:1px solid rgba(127,127,127,.2);text-align:start}.nmq-t td.n,.nmq-t th.n{text-align:end;white-space:nowrap}.nmq-t tfoot td{font-weight:800;border-bottom:0}.nmq-li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18);font-size:14px}.nmq-li.paid{opacity:.55}.nmq-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}.nmq-scroll{max-height:260px;overflow:auto}.nmq-note{font-size:12px;opacity:.75;margin-top:8px;line-height:1.6}.nmq-pri{width:100%}';document.head.appendChild(css);
+
+/* ---------- لوحة الأصل بالتقسيط ---------- */
+function renderX(h){var a=byId(h.getAttribute('data-id'));if(!a)return;var U=unpaid(a),cur=curOf(a),full=Number(a.fullAssetValue)||0,left=Math.max(0,full-(Number(a.value)||0));
+ var s='';
+ if(!U.length){s='<p>ضيف جدول الأقساط عشان تعرف فاضلك كام ولحد إمتى، وهتكون دفعت كام في أي تاريخ.</p><div class="nmq-row"><button type="button" class="nmq-b pri" data-q="ed">اعمل جدول الأقساط</button></div>';}
+ else{var sum=U.reduce(function(t,i){return t+Number(i.amount);},0),nx=U[0],ls=U[U.length-1];
+  s='<p>فاضل <b>'+U.length+'</b> '+pl(U.length,'قسط','أقساط')+' · الجاي <b><bdi>'+f0(nx.amount)+'</bdi> '+cur+'</b> في '+dLbl(nx.dueDate)+'<br>آخر قسط '+mLbl(ls.dueDate)+'</p>'+
+   (full>0&&Math.abs(sum-left)>=1?'<p class="nmq-warn">الجدول فيه <bdi>'+f0(sum)+'</bdi> والمتبقي من السعر <bdi>'+f0(left)+'</bdi>. راجع الجدول.</p>':'')+
+   '<div class="nmq-row"><button type="button" class="nmq-b pri" data-q="fc">هكون دفعت كام لحد…</button><button type="button" class="nmq-b" data-q="pd">سجّل قسط اتدفع</button><button type="button" class="nmq-b" data-q="ed">عدّل الجدول</button></div>';}
+ h.innerHTML='<div class="nmq">'+s+'</div>';
+ h.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var q=b.getAttribute('data-q'),id=+h.getAttribute('data-id');if(q==='ed')editSheet(id);else if(q==='fc')forecast([id],null);else if(q==='pd')markPaid(id);};});}
+
+function markPaid(id){var a=byId(id);if(!a)return;var U=unpaid(a);if(!U.length)return;var nx=U[0],cur=curOf(a);
+ window.NamaaDialog.confirm('تسجّل قسط '+dLbl(nx.dueDate)+' ('+f0(nx.amount)+' '+cur+') إنه اتدفع؟ «اللي دفعته» هيزيد بمبلغه.',function(ok){if(ok===false)return;var a2=byId(id);if(!a2)return;var before={installmentsList:(a2.installmentsList||[]).slice(),value:a2.value,totalInstallments:a2.totalInstallments};
+  var L2=(a2.installmentsList||[]).map(function(i){return (i.dueDate===nx.dueDate&&!i.paid&&Number(i.amount)===Number(nx.amount)&&!i.__d)?(i.__d=1,Object.assign({},i,{paid:true})):i;}).map(function(i){delete i.__d;return i;});
+  var nv=(Number(a2.value)||0)+Number(nx.amount);patch(id,{installmentsList:L2,value:nv,totalInstallments:nv});T('inst_paid_mark');
+  snack('اتسجّل قسط '+mLbl(nx.dueDate),{kind:'ok',action:'تراجع',onAction:function(){patch(id,before);}});});}
+
+/* ---------- شيت الجدول ---------- */
+function editSheet(id){var a=byId(id);if(!a)return;var L=list(a),U=L.filter(function(i){return !i.paid;}),P=L.filter(function(i){return i.paid;}),cur=curOf(a);
+ var amt=U.length?Number(U[0].amount):'',fq=guessFreq(U),first=U.length?U[0].dueDate:addM(today().slice(0,8)+'01',1),n=U.length||'';
+ var left=Math.max(0,(Number(a.fullAssetValue)||0)-(Number(a.value)||0));
+ var html='<p style="margin:0 0 14px;line-height:1.7">اكتب قسط واحد وكل قد إيه بيتدفع، والجدول هيتعمل لوحده. القسط اللي متسجّل إنه اتدفع مش هيتغيّر.</p>'+
+  '<div class="nmq-2"><label class="nmq-f"><span class="nmq-l">قيمة القسط ('+esc(cur)+')</span><input class="nmq-in" id="nmq-a" inputmode="decimal" value="'+esc(amt)+'"></label>'+
+  '<label class="nmq-f"><span class="nmq-l">بيتدفع</span><select class="nmq-in" id="nmq-f">'+[1,3,6,12].map(function(k){return '<option value="'+k+'"'+(k===fq?' selected':'')+'>'+FQ[k]+'</option>';}).join('')+'</select></label></div>'+
+  '<div class="nmq-2"><label class="nmq-f"><span class="nmq-l">ميعاد القسط الجاي</span><input class="nmq-in" id="nmq-d" type="date" value="'+esc(first)+'"></label>'+
+  '<label class="nmq-f"><span class="nmq-l">عدد الأقساط الباقية</span><input class="nmq-in" id="nmq-n" inputmode="numeric" value="'+esc(n)+'"></label></div>'+
+  '<div class="nmq-sum" id="nmq-pv" role="status"></div>'+
+  (U.length?'<details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">الجدول الحالي ('+U.length+')</summary><div class="nmq-scroll" id="nmq-ls"></div></details>':'')+
+  (P.length?'<p class="nmq-note">'+P.length+' '+pl(P.length,'قسط متسجّل','أقساط متسجّلة')+' إنها اتدفعت، ومش هتتغيّر.</p>':'')+
+  (U.length?'<button type="button" class="nmq-b" data-k="clr" style="width:100%;margin-top:12px">امسح الأقساط الباقية</button>':'')+
+  '<button type="button" class="nmb-btn" data-k="ok">احفظ الجدول</button>';
+ var cur2=U.slice();
+ window.NamaaDialog.sheet({title:'جدول أقساط «'+(a.name||'')+'»',html:html,onMount:function(root,close){
+  var $=function(s){return root.querySelector(s);};
+  function vals(){return {a:Number(String($('#nmq-a').value).replace(/,/g,''))||0,f:+$('#nmq-f').value||1,d:$('#nmq-d').value,n:Math.floor(Number($('#nmq-n').value))||0};}
+  function pv(){var v=vals(),el=$('#nmq-pv');if(!(v.a>0&&v.n>0&&v.d)){el.textContent=left>0?('المتبقي من السعر '+f0(left)+' '+cur):'';return;}var tot=v.a*v.n,end=addM(v.d,(v.n-1)*v.f);
+   el.innerHTML='<b><bdi>'+v.n+'</bdi> × <bdi>'+f0(v.a)+'</bdi> = <bdi>'+f0(tot)+'</bdi> '+esc(cur)+'</b> · آخر قسط '+mLbl(end)+(left>0&&Math.abs(tot-left)>=1?'<br><span class="nmq-warn">المتبقي من السعر <bdi>'+f0(left)+'</bdi> '+esc(cur)+'</span>':'');}
+  function ls(){var b=$('#nmq-ls');if(!b)return;b.innerHTML=cur2.map(function(i,k){return '<div class="nmq-li"><span>'+dLbl(i.dueDate)+'</span><span><bdi>'+f0(i.amount)+'</bdi> '+esc(cur)+'<button type="button" class="nmq-x" data-del="'+k+'" aria-label="امسح قسط '+esc(dLbl(i.dueDate))+'">×</button></span></div>';}).join('')||'<p class="nmq-note">مفيش أقساط.</p>';
+   b.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){cur2.splice(+x.getAttribute('data-del'),1);ls();manual=true;};});}
+  var manual=false;
+  ['#nmq-a','#nmq-f','#nmq-d','#nmq-n'].forEach(function(s){$(s).addEventListener('input',function(){manual=false;pv();});$(s).addEventListener('change',pv);});
+  pv();ls();
+  var clr=root.querySelector('[data-k="clr"]');if(clr)clr.onclick=function(){window.NamaaDialog.confirm('تمسح الأقساط الباقية من الجدول؟ اللي دفعته مش هيتغيّر.',function(ok){if(ok===false)return;var before=(byId(id).installmentsList||[]).slice();patch(id,{installmentsList:P});close();snack('اتمسح الجدول',{kind:'ok',action:'تراجع',onAction:function(){patch(id,{installmentsList:before});}});});};
+  var ok=root.parentNode.querySelector('[data-k="ok"]');ok.onclick=function(){var v=vals(),NL;
+   if(manual){NL=P.concat(cur2);}else{if(!(v.a>0)){$('#nmq-a').focus();return;}if(!v.d){$('#nmq-d').focus();return;}if(!(v.n>0&&v.n<=600)){$('#nmq-n').focus();return;}NL=P.concat(gen(v.a,v.f,v.d,v.n));}
+   var before=(byId(id).installmentsList||[]).slice();patch(id,{installmentsList:NL});T('inst_schedule_save',{n:NL.length-P.length,freq:v.f});close();snack('اتحفظ جدول الأقساط',{kind:'ok',action:'تراجع',onAction:function(){patch(id,{installmentsList:before});}});};
+ }});}
+
+/* ---------- هكون دفعت كام لحد… ---------- */
+function forecast(ids,parentId){var dflt=addM(today(),12);
+ var html='<label class="nmq-f"><span class="nmq-l">لحد يوم</span><input class="nmq-in" id="nmq-to" type="date" value="'+dflt+'"></label><div id="nmq-out" role="status" aria-live="polite"></div>';
+ var par=parentId!=null?byId(parentId):null;
+ window.NamaaDialog.sheet({title:par?'«'+(par.name||'')+'»: هكون دفعت كام؟':'هكون دفعت كام؟',html:html,onMount:function(root){
+  var to=root.querySelector('#nmq-to'),out=root.querySelector('#nmq-out');
+  function run(){var d=to.value;if(!d){out.innerHTML='';return;}
+   var rows=ids.map(byId).filter(Boolean).map(function(a){return {a:a,r:upTo(a,d)};});
+   if(rows.length===1){var a=rows[0].a,r=rows[0].r,c=curOf(a);
+    out.innerHTML='<div class="nmq-sum">يوم '+dLbl(d)+' هتكون دفعت</div><div class="nmq-big"><bdi>'+f0(r.tot)+'</bdi> <small style="font-size:15px">'+esc(c)+'</small></div><div class="nmq-sum">اللي دفعته لحد دلوقتي <bdi>'+f0(r.paid)+'</bdi> + '+r.n+' '+pl(r.n,'قسط','أقساط')+' بـ <bdi>'+f0(r.add)+'</bdi>'+(r.left!=null?'<br>فاضل بعدها <bdi>'+f0(r.left)+'</bdi> '+esc(c):'')+'</div>'+(r.sched?'':'<p class="nmq-warn">الأصل ده مالوش جدول أقساط، فالرقم ده اللي دفعته لحد دلوقتي بس.</p>');}
+   else{var tot=0,add=0,paid=0,left=0,miss=0;
+    var tr=rows.map(function(o){var k=rateOf(o.a.currency);tot+=o.r.tot*k;add+=o.r.add*k;paid+=o.r.paid*k;if(o.r.left!=null)left+=o.r.left*k;if(!o.r.sched&&o.r.left)miss++;
+     return '<tr><td>'+esc(o.a.name||'')+(o.r.sched?'':' *')+'</td><td class="n"><bdi>'+f0(o.r.add*k)+'</bdi></td><td class="n"><bdi>'+f0(o.r.tot*k)+'</bdi></td><td class="n"><bdi>'+(o.r.left!=null?f0(o.r.left*k):'')+'</bdi></td></tr>';}).join('');
+    out.innerHTML='<div class="nmq-sum">يوم '+dLbl(d)+' هتكون دفعت في الكل</div><div class="nmq-big"><bdi>'+f0(tot)+'</bdi> <small style="font-size:15px">ج.م</small></div><div class="nmq-sum">اللي دفعته لحد دلوقتي <bdi>'+f0(paid)+'</bdi> + أقساط بـ <bdi>'+f0(add)+'</bdi> · فاضل بعدها <bdi>'+f0(left)+'</bdi></div>'+
+     '<div style="overflow-x:auto"><table class="nmq-t"><thead><tr><th>الوحدة</th><th class="n">أقساط لحد اليوم ده</th><th class="n">هتكون دفعت</th><th class="n">فاضل</th></tr></thead><tbody>'+tr+'</tbody><tfoot><tr><td>الإجمالي</td><td class="n"><bdi>'+f0(add)+'</bdi></td><td class="n"><bdi>'+f0(tot)+'</bdi></td><td class="n"><bdi>'+f0(left)+'</bdi></td></tr></tfoot></table></div>'+
+     (miss?'<p class="nmq-note">* '+miss+' '+(miss===1?'وحدة مالهاش':'وحدات مالهاش')+' جدول أقساط، فبيتحسب اللي اتدفع فيها لحد دلوقتي بس. اعمل جدولها من تعديل الوحدة.</p>':'');}
+  }
+  to.addEventListener('change',run);to.addEventListener('input',run);run();T('inst_forecast_view',{scope:ids.length>1?'parent':'asset'});
+ }});}
+
+/* ---------- تصدير ---------- */
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function exportParent(pid){var p=byId(pid);if(!p)return;var kids=assets().filter(function(a){return +a.parentId===+pid;});
+ var L=[['الوحدة','النوع','التاريخ','المبلغ','العملة','ملاحظة'].join(',')];
+ kids.forEach(function(a){var c=a.currency||'EGP';L.push([a.name,'اللي اتدفع لحد دلوقتي',today(),Math.round(Number(a.value)||0),c,''].map(csvQ).join(','));
+  if(Number(a.fullAssetValue)>0)L.push([a.name,'السعر الكامل','',Math.round(Number(a.fullAssetValue)),c,''].map(csvQ).join(','));
+  list(a).forEach(function(i){L.push([a.name,i.paid?'قسط اتدفع':'قسط',i.dueDate,Math.round(Number(i.amount)),c,''].map(csvQ).join(','));});});
+ var txt='﻿'+L.join('\n'),name='namaa-'+String(p.name||'asset').replace(/[\\/:*?"<>|\s]+/g,'-')+'-'+today()+'.csv';
+ T('asset_export',{n:kids.length});
+ try{if(window.NamaaAndroid&&window.NamaaAndroid.share){window.NamaaAndroid.share(name,txt);return;}}catch(e){}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);snack('اتحفظ الملف '+name);}
+
+/* ---------- استيراد ---------- */
+function parseCSV(t){t=String(t).replace(/^﻿/,'');var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','||c==='\t'||c===';'){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=c;}if(f||row.length){row.push(f);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return String(x).trim();});});}
+function normD(s){s=String(s||'').trim().replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});var m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+'-'+p2(+m[2])+'-'+p2(+m[3]);m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m)return m[3]+'-'+p2(+m[2])+'-'+p2(+m[1]);return '';}
+function normN(s){s=String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^\d.\-]/g,'');return Number(s)||0;}
+function key(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function importParent(pid){var inp=document.createElement('input');inp.type='file';inp.accept='.csv,text/csv,text/plain';inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;var r=new FileReader();r.onload=function(){applyImport(pid,String(r.result||''));};r.readAsText(f,'utf-8');};inp.click();}
+function applyImport(pid,txt){var rows=parseCSV(txt);if(!rows.length){snack('الملف فاضي',{kind:'err'});return;}
+ var h=rows[0].map(key),ci=function(re,def){var i=h.findIndex(function(x){return re.test(x);});return i<0?def:i;};
+ var hasH=h.some(function(x){return /الوحدة|unit|التاريخ|date|المبلغ|amount/.test(x);});
+ var iu=ci(/الوحدة|الأصل|unit|name/,0),it=ci(/النوع|type/,-1),idt=ci(/التاريخ|date|الميعاد/,hasH?2:1),ia=ci(/المبلغ|القسط|amount/,hasH?3:2);
+ var kids=assets().filter(function(a){return +a.parentId===+pid;}),map={};kids.forEach(function(a){map[key(a.name)]=a;});
+ var got={},miss={},n=0;
+ (hasH?rows.slice(1):rows).forEach(function(r){var ty=it>=0?String(r[it]||''):'قسط';if(it>=0&&!/^قسط/.test(ty.trim()))return;var u=map[key(r[iu])];var d=normD(r[idt]),am=normN(r[ia]);if(!(d&&am>0))return;if(!u){miss[String(r[iu]||'').trim()]=1;return;}(got[u.id]=got[u.id]||[]).push({dueDate:d,amount:am,paid:/اتدفع/.test(ty)});n++;});
+ var ids=Object.keys(got);if(!ids.length){snack('ملقيناش أقساط لوحدات «'+(byId(pid)||{}).name+'» في الملف',{kind:'err',ms:6000});return;}
+ var ml=Object.keys(miss).filter(Boolean);
+ var html='<p style="margin:0 0 10px;line-height:1.7">لقينا <b>'+n+'</b> '+pl(n,'قسط','أقساط')+' لـ <b>'+ids.length+'</b> '+pl(ids.length,'وحدة','وحدات')+'. الأقساط الباقية في الوحدات دي هتتبدّل باللي في الملف، واللي متسجّل إنه اتدفع مش هيتغيّر.</p><div class="nmq-scroll">'+ids.map(function(id){var a=byId(id),L=got[id];return '<div class="nmq-li"><span>'+esc(a.name)+'</span><span>'+L.length+' '+pl(L.length,'قسط','أقساط')+'</span></div>';}).join('')+'</div>'+
+  (ml.length?'<p class="nmq-warn" style="margin-top:10px">مالقيناش وحدات بالأسامي دي: '+ml.map(esc).join('، ')+'</p>':'')+'<button type="button" class="nmb-btn" data-k="ok">استورد</button>';
+ window.NamaaDialog.sheet({title:'استيراد أقساط','html':html,onMount:function(root,close){root.parentNode.querySelector('[data-k="ok"]').onclick=function(){var before={};
+  ids.forEach(function(id){var a=byId(id);before[id]=(a.installmentsList||[]).slice();var keep=list(a).filter(function(i){return i.paid;});var add=got[id].filter(function(i){return !keep.some(function(k){return k.dueDate===i.dueDate&&Number(k.amount)===i.amount;});});patch(id,{installmentsList:keep.concat(add),hasInstallments:true});});
+  T('inst_import',{units:ids.length,rows:n});close();snack('اتستوردت الأقساط',{kind:'ok',action:'تراجع',onAction:function(){Object.keys(before).forEach(function(id){patch(id,{installmentsList:before[id]});});}});};}});}
+
+/* ---------- لوحة الأصل الرئيسي ---------- */
+function renderP(h){var pid=+h.getAttribute('data-id'),kids=assets().filter(function(a){return +a.parentId===pid;}),inst=kids.filter(function(a){return a.hasInstallments;});
+ if(!kids.length){h.innerHTML='';return;}
+ var withS=inst.filter(function(a){return unpaid(a).length;}).length;
+ h.innerHTML='<div class="nmq">'+(inst.length?'<p>'+inst.length+' '+(inst.length===1?'وحدة':'وحدات')+' بالتقسيط'+(inst.length-withS?' · '+(inst.length-withS)+' مالهاش جدول':'')+'</p>':'')+'<div class="nmq-row">'+(inst.length?'<button type="button" class="nmq-b pri" data-q="fc">هكون دفعت كام لحد…</button>':'')+'<button type="button" class="nmq-b" data-q="ex">صدّر الوحدات</button>'+(inst.length?'<button type="button" class="nmq-b" data-q="im">استورد أقساط</button>':'')+'</div>'+(inst.length?'<p class="nmq-note">الاستيراد بيقرا ملف CSV فيه: الوحدة، التاريخ، المبلغ. نفس شكل ملف «صدّر».</p>':'')+'</div>';
+ h.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var q=b.getAttribute('data-q');if(q==='fc')forecast(inst.map(function(a){return a.id;}),pid);else if(q==='ex')exportParent(pid);else if(q==='im')importParent(pid);};});}
+
+var last={};function tick(){['nm-inst-x','nm-inst-p'].forEach(function(id){var h=document.getElementById(id);if(!h)return;var sig=h.getAttribute('data-sig')||'';if(h.firstChild&&last[id]===sig&&h.__nmq)return;last[id]=sig;h.__nmq=1;try{(id==='nm-inst-x'?renderX:renderP)(h);}catch(e){}});}
+var tm=null;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=null;tick();},150);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-sig']});
+window.NamaaInst={upTo:upTo,gen:gen,parseCSV:parseCSV,applyImport:applyImport,forecast:forecast,exportParent:exportParent};
 })();
 </script>
 </body>

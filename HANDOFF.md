@@ -218,3 +218,10 @@
 - 37.60 (430): رسم صافي الثروة في الرئيسية (`NAMAA_NWCHART`، آخر سكريبت). React بيحط `#nm-nwc[data-v]` تحت رقم صافي الثروة، والموديول بيرسم فيه. النقط اليومية في `nm-nwd.d` (جديد، لحد 400 يوم)، والشهرية من `nm-hist.snap` (a−d). الفترات شهر و6 شهور وسنة، وأي فترة فيها أقل من نقطتين بتستخبى. لو مفيش ولا فترة، بيظهر سطر انتظار. GA4: networth_chart_range{range}.
 - 37.61 (431): لوجو الأسهم في شيت «حدّث الأسعار» (NAMAA_REFRESH `slogo`) بقى زي صورة الأصل: لو الأصل ليه `image` بتتعرض هي، والصور اللي عرضها أقل من 24px بيتخطاها ويروح للمصدر اللي بعدها، زي `avatarOf`.
 - 37.62 (432): NAMAA_NWCHART كان بيختفي بعد الرجوع للرئيسية. الـ MutationObserver كان بيعمل debounce، وفيه حاجة في الصفحة بتغيّر الـ DOM كل أقل من 120ms، فالـ tick ما كانش بيشتغل خالص. بقى throttle (مرة كل 150ms بالكتير). لو عملت موديول جديد بيتابع الـ DOM، استخدم throttle مش debounce.
+- 37.63 (433): `NAMAA_INST` (آخر سكريبت).
+  - جدول الأقساط في محرر الأصل بالتقسيط: `#nm-inst-x[data-id,data-sig]`. بيكتب `a.installmentsList=[{dueDate,amount,paid}]`، ودي نفس الداتا اللي تقويم الفلوس بيقراها.
+  - «سجّل قسط اتدفع» بيزوّد value وtotalInstallments بموافقة، ومعاه تراجع.
+  - «هكون دفعت كام لحد…» للأصل لوحده، وكمان للأصل الرئيسي (`#nm-inst-p`). الأصل الرئيسي فيه كمان: تصدير CSV (الوحدة, النوع, التاريخ, المبلغ, العملة, ملاحظة) واستيراد بنفس الشكل، وبيطابق الوحدات بالاسم.
+  - React بيعرض `window.__nmPatchAsset` و`window.__nmAssetsNow` من المحرر.
+  - GA4: inst_schedule_save{n,freq} inst_forecast_view{scope} inst_paid_mark asset_export{n} inst_import{units,rows}.
+  - شلت من الريبو صور تجارب كانت اتضافت بالغلط (full/empty/sel/nwc-after png).
