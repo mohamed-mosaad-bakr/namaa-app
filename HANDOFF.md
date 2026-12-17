@@ -225,3 +225,4 @@
   - React بيعرض `window.__nmPatchAsset` و`window.__nmAssetsNow` من المحرر.
   - GA4: inst_schedule_save{n,freq} inst_forecast_view{scope} inst_paid_mark asset_export{n} inst_import{units,rows}.
   - شلت من الريبو صور تجارب كانت اتضافت بالغلط (full/empty/sel/nwc-after png).
+- 37.64 (434): استيراد الأقساط بقى بيحدّث كمان «اللي اتدفع لحد دلوقتي» (value وtotalInstallments) و«السعر الكامل» (fullAssetValue)، لو الملف فيه الصفوف دي. ومطابقة اسم الوحدة بقت تقريبية (بتشيل المسافات والرموز، وتقبل إن اسم يكون جوه التاني، بشرط تطابق وحدة واحدة بس). شاشة التأكيد بتعرض القديم والجديد، والتراجع بيرجّع الحقول كلها.
