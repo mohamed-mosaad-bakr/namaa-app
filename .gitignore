@@ -1,3 +1,10 @@
 .leakwords
 *.keystore
 *.jks
+# test screenshots
+/i[0-9]*.png
+/imp*.png
+/sel*.png
+/full*.png
+/empty.png
+/nwc*.png
